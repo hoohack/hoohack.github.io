@@ -27,7 +27,7 @@ Dwoo来自一个众所周知的，已经越来越老的模板引擎--Smarty。
 Dwoo2嵌入了PHP的新特性，比如：Namespaces,CamelCase等等...因此Dwoo2需要PHP5.3或以上的版本才能运行。
 
 ##安装Dwoo
->1、使用composer是最简单地方法。在[https://packagist.org/packages/dwoo/dwoo](packagist.org)也可以找到。
+>1、使用composer是最简单地方法。在[packagist.org](https://packagist.org/packages/dwoo/dwoo)也可以找到。
 
 2、也可以使用Dwoo的PHAR包。
 

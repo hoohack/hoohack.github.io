@@ -100,13 +100,13 @@ public class XXXController {
 
 ### 执行时机
 
-![](https://www.hoohack.me/assets/images/2020/04/Interceptor_UML.png)
+![](/assets/images/2020/04/Interceptor_UML.png)
 
 通过查看自定义拦截器的UML类图关系，可以看出来，其实是实现了HandlerInterceptor的preHandle方法，通过追踪HandlerInterceptor的调用链路，最终是在请求进入分发器，执行`doDispatch`方法用的，而处理器是在初始化的时候就加载好。
 
 整体的流程如下：
 
-![](https://www.hoohack.me/assets/images/2020/04/Interceptor_Procedure.png)
+![](/assets/images/2020/04/Interceptor_Procedure.png)
 
 核心代码：
 
@@ -148,7 +148,7 @@ boolean applyPreHandle(HttpServletRequest request, HttpServletResponse response)
 
 在这个例子里面，每个接口的核心功能是响应为业务功能提供服务，但是每个接口需要的参数检查、安全检查，都统一交给切面完成。如下图所示：
 
-![](https://www.hoohack.me/assets/images/2020/04/Interceptor_AOP.png)
+![](/assets/images/2020/04/Interceptor_AOP.png)
 
 
 ## 总结

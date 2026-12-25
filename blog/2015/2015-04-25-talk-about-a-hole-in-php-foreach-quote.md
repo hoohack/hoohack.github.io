@@ -47,7 +47,7 @@ keywords: 'PHP,foreach,引用,释放引用'
         $val = 'egg';
         print_r($arr);  //输出Array ( [0] => new value [1] => new value [2] => new value [3] => egg )
 
-说明：在foreach中使用&引用后，当foreach结束后，$key和$val变量也都不会被自动释放掉，但是此时$val和$arr[count($arr) - 1](此处是$arr[3])指向相同的内存地址。因此，此时修改$val的值也会改变了$arr[3]的值。
+说明：在foreach中使用&引用后，当foreach结束后，$key和$val变量也都不会被自动释放掉，但是此时$val和`$arr[count($arr) - 1]`（此处是`$arr[3]`）指向相同的内存地址。因此，此时修改$val的值也会改变了$arr[3]的值。
 
 这种情况下很容易犯的错误就是像上面例子所示，在循环外面继续使用被foreach引用的变量，这样会使开发者得不到预期的数据。因此，为了避免这种情况的发生，应该在适当的位置释放变量的引用。以上面的代码为例：
 

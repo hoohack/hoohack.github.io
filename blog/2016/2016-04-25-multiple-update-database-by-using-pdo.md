@@ -44,7 +44,7 @@ PDO绑定参数
 
 后来发现这样是行不通的，而且比较诡异的是这样只能更新第一条记录。查阅资料后，发现这样的绑定方式是不行的，IN语句的参数应该一个一个地绑定。看看文档中对bindParam函数的描述：
 
-![PDO描述](http://7u2eqw.com1.z0.glb.clouddn.com/PDO%E6%8F%8F%E8%BF%B0)
+![PDO描述](/assets/images/2016/04/PDO-desc.jpg)
 
 修改后的写法：
 

@@ -78,7 +78,7 @@ sphinx可以让你从相同数据中同时产生几份结果，同样是使用�
 
 Sphinx工作流程图：
 
-![Sphinx工作流程图](http://7u2eqw.com1.z0.glb.clouddn.com/sphinx%E6%B5%81%E7%A8%8B%E5%9B%BE.png)
+![Sphinx工作流程图](/assets/images/2016/04/sphinx-prcess.png)
  
 流程图解释：
 
@@ -186,15 +186,15 @@ ngram_chars：要进行一元字符切分模式认可的有效字符集。
 
 #### 数据库数据
 
-![数据](http://7u2eqw.com1.z0.glb.clouddn.com/sphinx%E6%95%B0%E6%8D%AE%E7%A4%BA%E4%BE%8B)
+![数据](/assets/images/2016/04/sphinx-data-demo.png)
 
 #### 使用indexer程序做索引
 
-![sphinx indexer](http://7u2eqw.com1.z0.glb.clouddn.com/sphinx%20indexer)
+![sphinx indexer](/assets/images/2016/04/sphinx-indexer.png)
 
 #### 查询
 
-![sphinx 搜索示例](http://7u2eqw.com1.z0.glb.clouddn.com/sphinx%20%E6%90%9C%E7%B4%A2%E7%A4%BA%E4%BE%8B)
+![sphinx 搜索示例](/assets/images/2016/04/sphinx-search-demo.png)
 
 可以看到，配置文件中的add_time被返回了，如上图的1所示。而sql_query_info返回的信息如上图的2所示。
 

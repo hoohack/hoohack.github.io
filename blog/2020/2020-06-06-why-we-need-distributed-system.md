@@ -39,7 +39,7 @@ keywords: '分布式系统,高可用,单点故障,系统容量,单机系统,分�
 ### 分布式架构
 举一个例子，来看看一个分布式系统架构：
 
-![理解Java8中的时间API](https://www.hoohack.me/assets/images/2020/06/distributed-system-demo.jpg)
+![理解Java8中的时间API](/assets/images/2020/06/distributed-system-demo.jpg)
 
 
 如图所示，A、B、C三台机器，机器A部署了服务AA、BB，机器B部署了BB、CC，机器C部署了AA、CC，AA需要调用BB，BB需要调用CC，即AA与BB通信，BB与CC通信。

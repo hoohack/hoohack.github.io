@@ -90,11 +90,11 @@ keywords: '编译安装Nginx,安装Nginx,编译安装Nginx OpenSUSE'
 
 在命令行下输入 `netstat -ptnl | grep 'nginx'` 查看nginx是否启动成功
 
-![nginx启动结果](http://7u2eqw.com1.z0.glb.clouddn.com/nginx-start-result.png)
+![nginx启动结果](/assets/images/2016/01/nginx-start-result.png)
 
 打开浏览器，输入localhost，如果看到下面的Welcome nginx页面说明安装成功了
 
-![Welcome nginx页面](http://7u2eqw.com1.z0.glb.clouddn.com/Nginx-welcome-page.png)
+![Welcome nginx页面](/assets/images/2016/01/Nginx-welcome-page.png)
 
 ### 添加启动脚本
 安装完成后，如果需要在命令行下启动和停止nginx，或者添加开机启动任务，需要添加脚本到`/etc/init.d/`目录。

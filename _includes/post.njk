@@ -1,7 +1,7 @@
 {% extends "_layout.njk" %}
 {% block layoutBody %}
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">{{ config.title }}</a>
     </div>
@@ -13,10 +13,6 @@
       {{content | safe}}
     </div>
     <hr />
-      <div class="text-sm text-center">
-        {% include "_twikoo.njk" %}
-      </div>
-      <hr />
     {% include "_donate.njk" %}
     {% include "_footer.njk" %}
   </div>

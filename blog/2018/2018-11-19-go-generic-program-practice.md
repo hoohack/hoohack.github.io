@@ -93,7 +93,7 @@ C语言的泛型实现
 
 编译执行后结果如下：
 
-![](https://user-gold-cdn.xitu.io/2018/11/20/1672eea18fa6c4e3?w=325&h=72&f=png&s=3730)
+![](/assets/images/2018/11/swap-result.png)
 
 
 泛型版本的交换函数实现的关键是void *和memcpy函数，是拷贝内存的操作，因为数据在内存中都是保存二进制，只要操作交换的类型是一致的，那么通过memcpy会拷贝类型占用字节大小的数据，从而实现同类型的数据交换。需要注意一点的是，C语言下的泛型编程是不安全的，比如在这个交换函数中，如果操作了不同类型数据的交换，比如short和int的交换：
@@ -184,4 +184,4 @@ Go语言的interface{}提供了一种鸭子类型（duck typing）的用法，�
 
 
 
-![](https://user-gold-cdn.xitu.io/2018/9/27/16618367007a1173?w=258&h=258&f=jpeg&s=28215)
+![](/assets/images/qrcode1.jpg)

@@ -99,7 +99,7 @@ public interface UserDao {
 
 在互联网里，阿里在Java领域还是比较权威，所以笔者参考的是阿里分层规范，规范如下：
 
-![阿里项目分层规范](https://www.hoohack.me/assets/images/2020/08/alibaba-project-stratify.jpg)
+![阿里项目分层规范](/assets/images/2020/08/alibaba-project-stratify.jpg)
 
 开放接口层:可直接封装Service接口暴露成RPC接口;通过Web封装成http接口;网关控制层等。
 

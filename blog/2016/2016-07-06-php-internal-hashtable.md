@@ -37,7 +37,7 @@ keywords: 'php, PHP源码分析, hashtable, php数组实现, PHP内核, PHP hash
 > * 均匀性，均匀地对所有的键进行哈希。
 
 哈希函数建立了关键值与哈希值的对应关系，即：h = hash_func(key)。对应关系见下图：
-![hash-exam](http://7u2eqw.com1.z0.glb.clouddn.com/hash-exam.png)
+![hash-exam](/assets/images/2016/07/hash-exam.png)
 
 设计一个完美的哈希函数就交由专家去做吧，我们只管用已有的较成熟的哈希函数就好了。PHP内核使用的哈希函数是time33函数，又叫DJBX33A，其实现如下：
     
@@ -76,7 +76,7 @@ keywords: 'php, PHP源码分析, hashtable, php数组实现, PHP内核, PHP hash
 ### 拉链法
 将所有具有相同哈希值的元素都保存在一条链表中的方法叫拉链法。查找的时候通过先计算key对应的哈希值，然后根据哈希值找到对应的链表，最后沿着链表顺序查找相应的值。
 具体保存后的结构图如下：
-![hashtable-exam](http://7u2eqw.com1.z0.glb.clouddn.com/hashtable-exam.png)
+![hashtable-exam](/assets/images/2016/07/hashtable-exam.png)
 
 # PHP的HashTable结构
 简单地介绍了哈希表的数据结构之后，继续看看PHP中是如何实现哈希表的。
@@ -155,7 +155,7 @@ keywords: 'php, PHP源码分析, hashtable, php数组实现, PHP内核, PHP hash
 PHP中的HashTable是采用了向量加双向链表的实现方式，向量在arBuckets变量保存，向量包含多个bucket的指针，每个指针指向由多个bucket组成的双向链表，新元素的加入使用前插法，即新元素总是在bucket的第一个位置。由上面可以看到，PHP的哈希表实现相当复杂。这是它使用超灵活的数组类型要付出的代价。
 
 一个PHP中的HashTable的示例图如下所示：
-![php-hash-table-exam](http://7u2eqw.com1.z0.glb.clouddn.com/php-hashtable-exam.png)
+![php-hash-table-exam](/assets/images/2016/07/php-hashtable-exam.png)
 
 # HashTable相关API
 > * zend_hash_init
@@ -190,7 +190,7 @@ PHP中的HashTable是采用了向量加双向链表的实现方式，向量在ar
 
 ### 函数执行流程图
 
-![zend_hash_add_or_update](http://7u2eqw.com1.z0.glb.clouddn.com/zend_hash_add_or_update.png)
+![zend_hash_add_or_update](/assets/images/2016/07/zend_hash_add_or_update.png)
 
 CONNECT_TO_BUCKET_DLLIST是将新元素添加到具有相同hash值的bucket链表。
 

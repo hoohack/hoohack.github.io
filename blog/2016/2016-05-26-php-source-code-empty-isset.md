@@ -68,7 +68,7 @@ keywords: 'php,c,PHP源码分析,源码学习,PHP源码,empty源码,isset源码,
 
 PHP执行代码会经过4个步骤，其流程图如下所示：
 
-![PHP执行步骤](http://7u2eqw.com1.z0.glb.clouddn.com/PHP%E6%89%A7%E8%A1%8C%E6%AD%A5%E9%AA%A4.png)
+![PHP执行步骤](/assets/images/2016/05/PHP-exec-process.png)
 
 
 
@@ -231,4 +231,4 @@ opcode处理函数查找：[http://www.laruence.com/2008/06/18/221.html](http://
 
 PHPopcode深入理解及PHP代码执行步骤：[http://www.php-internals.com/book/?p=chapt02/02-03-03-from-opcode-to-handler](http://www.php-internals.com/book/?p=chapt02/02-03-03-from-opcode-to-handler)
 
-更多源码文章，欢迎访问个人主页继续查看：[hoohack](https://www.hoohack.me)
+更多源码文章，欢迎访问个人主页继续查看：[hoohack](/)

@@ -50,11 +50,11 @@ Raft跟现存的共识算法很相似，但是它有新增一些独特的特性�
 ## 复制状态机
 Replicated state machine，状态复制机，共识算法是在复制状态机的背景下诞生的，复制状态机用于来解决分布式系统的各种容错问题。
 
-![RSM](https://www.hoohack.me/assets/images/2020/06/raft-RSM.jpg)
+![RSM](/assets/images/2020/06/raft-RSM.jpg)
 
 如图，复制状态机实现方式是使用复制日志，每份日志都使用相同顺序来保存相同的指令，服务器执行时是按照日志的顺序来执行，最终得到的结果都是一致的。
 
-共识算法在复制状态机的工作就是保证所有的复制日志都是一致的。共识实现模块（如Raft）接收来自客户端的请求后，添加到机器的日志里，使用共识模块进行通信，保证所有日志最终都包含相同顺序的请求。看到这里想起了[MySQL的主从复制原理](https://www.hoohack.me/2017/07/11/learning-mysql-replication-detail)，有点类似复制状态机的实现方式。
+共识算法在复制状态机的工作就是保证所有的复制日志都是一致的。共识实现模块（如Raft）接收来自客户端的请求后，添加到机器的日志里，使用共识模块进行通信，保证所有日志最终都包含相同顺序的请求。看到这里想起了[MySQL的主从复制原理](/blog/2017/2017-07-11-learning-mysql-replication-detail/)，有点类似复制状态机的实现方式。
 
 共识算法在实际应用中的特性：
 - 安全性保证，绝不返回一个错误的结果，在错误情况下都能保证正确
@@ -99,13 +99,13 @@ Raft是一种用来管理复制日志的共识算法。
 
 如图所示是Raft的数据结构和函数的定义：
 
-![raft-condense](https://www.hoohack.me/assets/images/2020/06/raft-image-2.jpg)
+![raft-condense](/assets/images/2020/06/raft-image-2.jpg)
 
 图里是Raft算法的实现概览，定义了一个集群中维护的状态以及两个方法。方法分别是复制日志条目和请求投票，复制日志条目是在客户端发送给服务端后，由leader复制到其他的follower时调用，可被用做leader的心跳包请求。请求投票时每一个leader的选举时，candidate向其他机器返发起的请求，如果机器被选中为leader，会马上发一个心跳包出去，其他candidate会成为follower，也意味着该次term的选举结束了。
 
 下图列举了Raft算法中的关键特性：
 
-![raft-properties](https://www.hoohack.me/assets/images/2020/06/raft-image-3.jpg)
+![raft-properties](/assets/images/2020/06/raft-image-3.jpg)
 
 Raft通过以上这些特性来保证集群里leader选举和日志复制的正常运行，同时也保证了运行的安全性。
 

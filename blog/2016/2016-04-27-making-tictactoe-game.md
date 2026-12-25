@@ -12,7 +12,7 @@ keywords: '井字游戏算法,井字游戏,算法,Javascript小游戏'
 > 99% of information we read, we forget anyway. The best way to remember
 > is to "DO".
 
-体验地址：[https://www.hoohack.me/assets/tictactoe/](https://www.hoohack.me/assets/tictactoe/)
+体验地址：[在线试玩井字游戏](/assets/tictactoe/)
 
 游戏完整的代码在我的 github 上，有兴趣也可以围观一下：[TicTacToe](https://github.com/hoohack/TicTacToe)，也希望大家可以点个 star。
 
@@ -24,7 +24,7 @@ keywords: '井字游戏算法,井字游戏,算法,Javascript小游戏'
 
 
 
-![项目效果图](http://7u2eqw.com1.z0.glb.clouddn.com/%E4%BA%95%E5%AD%97%E6%B8%B8%E6%88%8F-%E9%A1%B9%E7%9B%AE%E7%9A%84%E6%95%88%E6%9E%9C%E5%9B%BE)
+![项目效果图](/assets/images/2016/04/tictactoe-effect.png)
 
 FreeCodeCamp上要求不能查看源码来实现，于是便想着先把页面做出来。看到井字格子，就想着用9个li，然后设置li的边框作为井字线。于是用了一个div包住一个ul，里面有9个li。
 
@@ -36,18 +36,18 @@ FreeCodeCamp上要求不能查看源码来实现，于是便想着先把页面�
 这次做的是人机对战，因此就需要写出比较智能的算法。首先，设计者要懂得玩游戏，有自己的策略，接下来就是将自己的策略付诸实现。
 
 从下图可以看到，整个棋盘可以连接处8条线，即一共有8种取胜可能：
-![8种取胜可能](http://7u2eqw.com1.z0.glb.clouddn.com/%E4%BA%95%E5%AD%97%E6%B8%B8%E6%88%8F-8%E7%A7%8D%E5%8F%96%E8%83%9C%E5%8F%AF%E8%83%BD)
+![8种取胜可能](/assets/images/2016/04/tictactoe-8-way.png)
 
 
 ### 1、开局第一步，这一步有两种情况
 A、如果先手是电脑，那么就将棋子下在中心位置，如图：
-![开局第一步](http://7u2eqw.com1.z0.glb.clouddn.com/%E4%BA%95%E5%AD%97%E6%B8%B8%E6%88%8F-%E5%BC%80%E5%B1%80%E7%AC%AC%E4%B8%80%E6%AD%A5)
+![开局第一步](/assets/images/2016/04/tictactoe-firststep.png)
 
 
 B、如果先手是玩家，那么有下面三种情况要考虑
 如果玩家在中心位置，那么电脑必须落在四个角位，因为如果不落在角位，那么就会出现必输的情形。假设现在用1-9表示9个棋位。如下图所示，如果玩家第一步在中心位置，第二步电脑落在第2位的棱位（图中的2），第三步玩家只需要在第7或第9位下棋（图中的3），第四步电脑必须在1或3位，第五步玩家跟进在7或9，则第六步电脑必须在1或3，那么第七步玩家只需要在4或者6下棋就可以赢了。
 
-![先手是玩家考虑情况](http://7u2eqw.com1.z0.glb.clouddn.com/%E4%BA%95%E5%AD%97%E6%B8%B8%E6%88%8F-%E5%85%88%E6%89%8B%E6%98%AF%E7%8E%A9%E5%AE%B6%E8%80%83%E8%99%91%E6%83%85%E5%86%B5)
+![先手是玩家考虑情况](/assets/images/2016/04/tictactoe-first-player.png)
 
 如果玩家在棱位/角位，那么电脑需要在中心位置下棋，在保证不输的情况下反击。
 
@@ -66,7 +66,7 @@ B、如果先手是玩家，那么有下面三种情况要考虑
 ### 特殊情况
 有一种特殊情况是不能执行先角原则的，如下图所示，第一步，玩家先下棋在1，第二步，电脑根据开局第一步的规则下棋在中心位置5，第三步，玩家在1的对角位置9下棋，根据先角原则，第四步电脑将落在3或者7的棋位，第五步玩家在7或者3的位置封堵电脑，那么此时电脑就输了。唯有此种情况不能执行先角原则，所以在非攻击且非防守的时候要先排除掉此情况。
 
-![特殊情况](http://7u2eqw.com1.z0.glb.clouddn.com/%E4%BA%95%E5%AD%97%E6%B8%B8%E6%88%8F-%E7%89%B9%E6%AE%8A%E6%83%85%E5%86%B5)
+![特殊情况](/assets/images/2016/04/tictactoe-special-case.png)
 
 具体实现
 说了那么多，可能比较枯燥，下面介绍一下具体的代码实现。

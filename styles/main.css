@@ -2,5 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
+.prose {
+  overflow-wrap: anywhere;
+}
+
+.prose pre {
+  overflow-x: auto;
 }

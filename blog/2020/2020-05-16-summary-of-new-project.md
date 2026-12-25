@@ -18,7 +18,7 @@ keywords: 'Java,项目总结,快速开发,开发习惯'
 
 
 
-![Photo by Mitchell Luo on Unsplash](https://www.hoohack.me/assets/images/2020/05/work-overtime.jpg)
+![Photo by Mitchell Luo on Unsplash](/assets/images/2020/05/work-overtime.jpg)
 
 ## 提高沟通效率最好的办法，当面沟通
 做这种996的快速开发，每个人每天都在争分夺秒，所以时间非常宝贵，遇到不懂的东西，通过即时通讯工具沟通效率是非常非常低的，不管是私聊还是群聊，不能一直等待别人的回复，如果有个很重要的流程阻碍到自己的进度，那么最应该做的事情是拉上相关的人，把所有相关的人集中在会议室中，明确讨论的主题，最后在白板面前画下流程，让大家一起对流程更加熟悉，找出更好的解决方案。每次沟通好方案以后，都要有书面记录通知到每一个参与讨论的人，保证信息的同步。
@@ -51,4 +51,4 @@ keywords: 'Java,项目总结,快速开发,开发习惯'
 
 最后的最后，当然希望大家遇到的项目都是能按照正常排期进行的，这样的节奏才是正常的，你好我好大家都好。
 
-![Photo by Jon Tyson on Unsplash](https://www.hoohack.me/assets/images/2020/05/work-life-balance.jpg)
+![Photo by Jon Tyson on Unsplash](/assets/images/2020/05/work-life-balance.jpg)

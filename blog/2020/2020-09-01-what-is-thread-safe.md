@@ -18,7 +18,7 @@ keywords: '线程安全,进程与线程的区别,线程间共享数据,进程间
 
 另一个简单的理解，进程就是程序的一次执行，比如看看一下这个图，每一个运行中的程序就是一个独立的进程，进程是相互独立存在的。
 
-![](https://www.hoohack.me/assets/images/2020/09/mac-monitor.jpg)
+![](/assets/images/2020/09/mac-monitor.jpg)
 
 ## 什么是线程
 线程就是CPU执行那一部分的一个个小段，线程是CPU的基本调度单位。

@@ -117,7 +117,7 @@ class TestController {
 
 其次，在底层代码有异常时也要在外层捕获住，然后一层一层地往外抛，直到业务接口返回处返回错误信息，如果是一个业务逻辑特别复杂的接口，这些异常处理的代码就会遍布整个系统，使得这些异常代码看起来十分不美观，代码可读性也较差。
 
-久而久之，就在想是否有一种跟[校验拦截器](https://www.hoohack.me/2020/04/22/common-check-with-interceptor)一样的方法，在某个地方统一处理这些判断，使得代码看起来比较美观。**答案是有的**，就是使用`ExceptionHandler`和`RestControllerAdvice`注解。
+久而久之，就在想是否有一种跟[校验拦截器](/blog/2020/2020-04-22-common-check-with-interceptor/)一样的方法，在某个地方统一处理这些判断，使得代码看起来比较美观。**答案是有的**，就是使用`ExceptionHandler`和`RestControllerAdvice`注解。
 
 首先，定义一个类：`SpringMvcExceptionDemo`，类加上`RestControllerAdvice`注解，类里面定义一个方法exceptionHandler，方法前面加上`ExceptionHandler`注解，然后就可以在方法里面写异常判断逻辑，对异常逻辑进行相应的处理。
 
@@ -157,7 +157,7 @@ RestControllerAdvice 和 ExceptionHandler
 
 流程图如下：
 
-![统一处理异常拦截器流程](https://www.hoohack.me/assets/images/2020/06/exception-handler-progress.jpg)
+![统一处理异常拦截器流程](/assets/images/2020/06/exception-handler-progress.jpg)
 
 核心处理代码：
 ```java

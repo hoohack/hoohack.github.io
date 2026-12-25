@@ -1,6 +1,8 @@
 module.exports = {
   content: [
-    "./**/*.{njk,css}"
+    "./*.njk",
+    "./_includes/**/*.njk",
+    "./styles/**/*.css"
   ],
   theme: {
     extend: {},

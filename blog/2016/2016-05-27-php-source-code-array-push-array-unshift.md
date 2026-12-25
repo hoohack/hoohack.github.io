@@ -37,13 +37,13 @@ array_push函数相对比较简单，就相当于压栈操作，把array看做�
 
 内部实现的流程图如下：
 
-![array_push流程图](http://7u2eqw.com1.z0.glb.clouddn.com/array_push.png)
+![array_push流程图](/assets/images/2016/05/array_push.png)
 
 ### 源码解读
 
 添加元素使用了**zend_hash_next_index_insert**函数，此函数是_zend_hash_next_index_insert函数的宏定义，这个函数是PHP内部实现数组的数据结构--哈希表包含的一些API，这个API用于追加元素到哈希表或者更新哈希表中已有的哈希值。此函数实现的流程图如下：
 
-![zend_insert](http://7u2eqw.com1.z0.glb.clouddn.com/zend_insert.png)
+![zend_insert](/assets/images/2016/05/zend_insert.png)
 
 
 ## array_unshift
@@ -71,7 +71,7 @@ array_unshift函数将数据元素插入到数组的头部，插入时是作为�
 
 实现的效果图如下：
 
-![php_splice](http://7u2eqw.com1.z0.glb.clouddn.com/php_splice.png)
+![php_splice](/assets/images/2016/05/php_splice.png)
 
 ## 小结
 
@@ -88,4 +88,4 @@ array_unshift函数将数据元素插入到数组的头部，插入时是作为�
 我在github有对PHP源码更详细的注解。感兴趣的可以围观一下，给个star。[PHP5.4源码注解](https://github.com/read-php-src/read-php-src)。可以通过[commit记录](https://github.com/read-php-src/read-php-src/commits/master)查看已添加的注解。
 
 
-更多源码文章，欢迎访问个人主页继续查看：[hoohack](https://www.hoohack.me)
+更多源码文章，欢迎访问个人主页继续查看：[hoohack](/)

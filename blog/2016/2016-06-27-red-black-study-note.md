@@ -53,13 +53,13 @@ struct RBNode {
 
 下面是一个红黑树的例子
 
-![red-black-tree-demo](http://7u2eqw.com1.z0.glb.clouddn.com/red-black-tree.png)
+![red-black-tree-demo](/assets/images/2016/06/red-black-tree.png)
 
 ### 红黑树的旋转
 
 旋转操作在树的数据结构里面很经常出现，比如 AVL 树，红黑树等等。很多人都了解旋转的操作是怎么进行的（HOW），在网上能找到很多资料描述旋转的步骤，但是却没有人告诉我为什么要进行旋转（WHY）？为什么要这样旋转？通过与朋友交流，对于红黑树来说，之所以要旋转是因为左右子树的高度不平衡，即左子树比右子树高或者右子树比左子树高。那么，以左旋为例，通过左旋转，就可以将左子树的黑高 +1，同时右子树的黑高 -1，从而恢复左右子树黑高平衡。
 
-![rotate-demo](http://7u2eqw.com1.z0.glb.clouddn.com/rotate.png)
+![rotate-demo](/assets/images/2016/06/rotate.png)
 
 以右旋为例，α 和 β 为 x 的左右孩子，γ 为 y 的右孩子，因为 y 的左子树比右子树高度多一，因此以 y 为根的子树左右高度不平衡，那么以 y-x 为轴左旋使其左右高度平衡，左旋之后 y 和 β 同时成为 x 的右孩子，然而因为要旋转的是 x 和 y 结点，因此就让 β 成为 y 的左孩子即可。
 
@@ -126,7 +126,7 @@ RB-INSERT(T, node)
 
 ### 插入算法流程图
 
-![red-black-tree-insert](http://7u2eqw.com1.z0.glb.clouddn.com/red-black-tree-insert.png)
+![red-black-tree-insert](/assets/images/2016/06/red-black-tree-insert.png)
 
 ### 插入的修复
 
@@ -166,7 +166,7 @@ RB-INSERT(T, node)
 
 ### 插入修复算法的流程图
 
-![red-black-insert-fixup](http://7u2eqw.com1.z0.glb.clouddn.com/red-black-tree-insert-fixup.png)
+![red-black-insert-fixup](/assets/images/2016/06/red-black-tree-insert-fixup.png)
 
 ### 插入的算法复杂度分析
 
@@ -238,7 +238,7 @@ TRANSPLANT(T, u, v) 是移植结点的操作，此函数的功能是使结点 v 
 
 ### 删除操作流程图
 
-![red-black-delete](http://7u2eqw.com1.z0.glb.clouddn.com/red-black-tree-delete.png)
+![red-black-delete](/assets/images/2016/06/red-black-tree-delete.png)
 
 ### 删除的修复操作分析
 
@@ -309,7 +309,7 @@ TRANSPLANT(T, u, v) 是移植结点的操作，此函数的功能是使结点 v 
 
 ### 删除修复算法的流程图
 
-![red-black-delete-fixup](http://7u2eqw.com1.z0.glb.clouddn.com/red-black-tree-delete-fixup.png)
+![red-black-delete-fixup](/assets/images/2016/06/red-black-tree-delete-fixup.png)
 
 ### 删除操作的算法复杂度分析
 

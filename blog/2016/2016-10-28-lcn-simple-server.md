@@ -124,20 +124,20 @@ gcc server.c -o server
 
 ./server运行
 
-![runserver](http://7u2eqw.com1.z0.glb.clouddn.com/runserver.jpg)
+![runserver](/assets/images/2016/10/runserver.jpg)
 
 服务器运行，监听9001端口。再用`netstat`命令查看：
-![server_netstat](http://7u2eqw.com1.z0.glb.clouddn.com/server_netstat.jpg)
+![server_netstat](/assets/images/2016/10/server_netstat.jpg)
 
 server程序在监听9001端口，运行正确。接着用浏览器访问http://localhost:9001
 
-![browser_server](http://7u2eqw.com1.z0.glb.clouddn.com/browser_server.jpg)
+![browser_server](/assets/images/2016/10/browser_server.jpg)
 
 成功输出了Hello World
 
 再尝试用`telnet`去模拟HTTP请求：
 
-![telnet_http](http://7u2eqw.com1.z0.glb.clouddn.com/telnet_http.jpg)
+![telnet_http](/assets/images/2016/10/telnet_http.jpg)
 
 * 1、成功连接
 * 2、发送HTTP请求
@@ -146,7 +146,7 @@ server程序在监听9001端口，运行正确。接着用浏览器访问http://
 上面是一个最简单的server程序，代码比较简单，省去一些细节，下面通过代码来学习一下socket的编程细节。
 
 ## 启动server的流程
-![server流程](http://7u2eqw.com1.z0.glb.clouddn.com/server.png)
+![server流程](/assets/images/2016/10/server-process.png)
 
 ## socket 函数
 创建一个套接字，通过各参数指定套接字的类型。

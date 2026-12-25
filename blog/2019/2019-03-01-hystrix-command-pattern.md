@@ -91,7 +91,7 @@ keywords: 'Hystrix,设计模式,命令模式,Command Pattern,DesignPattern'
 
 使用命令模式实现此次代码的UML图如下，结合UML图及代码可以看出，这样一来，遥控器只需要实现的是发送执行指令就可以，执行什么指令，就由命令对象去关注这一点，具体要怎么执行，交给接收者去决定。当需要新增指令时，只需要新增命令对象，不需要对遥控器对象进行修改，实现了面向接口编程。同时也可以看到，请求者与接收者通过封装命令对象进行了解耦，当增加指令时，只需要增加命令对象，设置到遥控器，即可实现增加指令的需求，这就是命令模式中可以使用不同请求参数化对象的意思。
 
-![遥控实现UML图](https://www.hoohack.me/assets/images/2019/03/LightOnCommandUML.png)
+![遥控实现UML图](/assets/images/2019/03/LightOnCommandUML.png)
 
 ## 理解命令模式
 在命令模式中，有四种角色：命令、接收者、调用者以及客户端。
@@ -130,7 +130,7 @@ keywords: 'Hystrix,设计模式,命令模式,Command Pattern,DesignPattern'
 
 ### 模式结构图
 
-![命令模式UML图](https://www.hoohack.me/assets/images/2019/03/CommandUML.png)
+![命令模式UML图](/assets/images/2019/03/CommandUML.png)
 
 当要调用外部服务时，往往不知道具体的外部服务是谁，也不知道具体做了什么操作，要做的只是指定具体的外部服务，具体要做什么时候怎么执行该操作，由接受者决定，发送者只是知道发出请求就可以。
 

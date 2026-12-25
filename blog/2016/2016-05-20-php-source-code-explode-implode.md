@@ -43,28 +43,28 @@ explode和implode函数主要用作字符串和数组间转换的操作，比如
     $arr = explode(',', $str);
     print_r($arr);
 
-![运行结果1](http://7u2eqw.com1.z0.glb.clouddn.com/6796-30c49b2b3d81bfb051e254017e4d76c4.jpg)
+![运行结果1](/assets/images/2016/05/run-result-1.jpg)
 
 limit为正数时，limit设为1，最多返回1个元素。
 
     $arr = explode(',', $str, 1);
     print_r($arr);
 
-![运行结果2](http://7u2eqw.com1.z0.glb.clouddn.com/4358-6ad1b98442b3ef5ea3d67b674b125713.jpg)
+![运行结果2](/assets/images/2016/05/run-result-2.jpg)
 
 limit为负数，limit为-1，返回最后的1个元素外的所有元素。
 
     $arr = explode(',', $str, -1);
     print_r($arr);
 
-![运行结果3](http://7u2eqw.com1.z0.glb.clouddn.com/4967-2e536e38a07189ef6dfc98509247c2c7.jpg)
+![运行结果3](/assets/images/2016/05/run-result-3.jpg)
     
 limit为0，当作1处理。
 
     $arr = explode(',', $str, 0);
     print_r($arr);
 
-![运行结果4](http://7u2eqw.com1.z0.glb.clouddn.com/4358-6ad1b98442b3ef5ea3d67b674b125713.jpg)
+![运行结果4](/assets/images/2016/05/run-result-2.jpg)
 
 ### explode执行步骤
 
@@ -76,7 +76,7 @@ limit为0，当作1处理。
 
 [explode][1]函数的核心实现是[php_explode][2]函数，下面是该函数的执行流程图：
 
-![explode流程](http://7u2eqw.com1.z0.glb.clouddn.com/explode.png)
+![explode流程](/assets/images/2016/05/explode.png)
 
 php_explode函数核心代码：
 
@@ -152,7 +152,7 @@ implode函数可以接收两种参数顺序。另外，如果第一个参数为�
 
 在[implode][3]函数设置完参数之后，底层就调用[php_implode][4]函数进行字符串连接，php_implode函数的执行流程图如下：
 
-![implode流程](http://7u2eqw.com1.z0.glb.clouddn.com/implode.png)
+![implode流程](/assets/images/2016/05/implode.png)
 
 php_implode函数核心代码：
 

@@ -42,11 +42,11 @@ MapReduce的编程模型：
 
 整个处理过程的抽象过程如下：
 
-![](https://www.hoohack.me/assets/images/2020/04/MapReduce_Abstract.png)
+![](/assets/images/2020/04/MapReduce_Abstract.png)
 
 在分布式系统中，除了程序以外还有很多需要考虑的问题，比如并发、容错处理等等，对于分布式的MapReduce，执行概览看下面这幅经典的流程图：
 
-![](https://www.hoohack.me/assets/images/2020/04/MapReduce_Overview.jpg)
+![](/assets/images/2020/04/MapReduce_Overview.jpg)
 
 从图里可以看到，Map和Reduce程序分布在多台机器，取出分片数据来处理，数据可以被多台机器并行地处理，而如何分发数据及程序的管理由Worker和Master组成。执行的流程大致如下：
 
@@ -125,7 +125,7 @@ type Task struct {
 
 根据对论文以及实验题目的理解后，设计Master和Task两个结构体，要实现的功能如下图：
 
-![](https://www.hoohack.me/assets/images/2020/04/MapReduce_Procedure.png)
+![](/assets/images/2020/04/MapReduce_Procedure.png)
 
 
 1、启动Master后，Master状态为INIT，并根据启动参数初始化map任务
@@ -146,7 +146,7 @@ type Task struct {
 
 ### ALL PASS
 
-![](https://www.hoohack.me/assets/images/2020/04/MapReduce_AllPass.jpg)
+![](/assets/images/2020/04/MapReduce_AllPass.jpg)
 
 所有测试用例都通过的那一刻，内心有一份小小的激动，仿佛上大学时通过了一道实验题那种感觉。
 

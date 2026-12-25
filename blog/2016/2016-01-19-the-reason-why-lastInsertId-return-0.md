@@ -31,7 +31,7 @@ keywords: 'lastInsertId函数返回0的原因,PHP,PDO,lastInsertId retur 0,lasti
 
 ### 主键是ID字段，使用自增约束。
 
-![测试数据库表建表语句1](http://7u2eqw.com1.z0.glb.clouddn.com/%E6%B5%8B%E8%AF%95%E6%95%B0%E6%8D%AE%E5%BA%93%E8%A1%A8%E5%BB%BA%E8%A1%A8%E8%AF%AD%E5%8F%A51.png)
+![测试数据库表建表语句1](/assets/images/2016/01/test-create-table-1.png)
     
     <?php
         $dsn = 'mysql:dbname=test;host=127.0.0.1';
@@ -70,7 +70,7 @@ keywords: 'lastInsertId函数返回0的原因,PHP,PDO,lastInsertId retur 0,lasti
 
 ### 主键是ID字段，不使用自增约束。
 
-![测试数据库表建表语句2](http://7u2eqw.com1.z0.glb.clouddn.com/%E6%B5%8B%E8%AF%95%E6%95%B0%E6%8D%AE%E5%BA%93%E8%A1%A8%E5%BB%BA%E8%A1%A8%E8%AF%AD%E5%8F%A52.png)
+![测试数据库表建表语句2](/assets/images/2016/01/test-create-table-2.png)
 
     <?php
         $dsn = 'mysql:dbname=test;host=127.0.0.1';
@@ -109,7 +109,7 @@ keywords: 'lastInsertId函数返回0的原因,PHP,PDO,lastInsertId retur 0,lasti
 
 ### 主键不是ID字段，主键使用自增约束。
 
-![测试数据库表建表语句3](http://7u2eqw.com1.z0.glb.clouddn.com/%E6%B5%8B%E8%AF%95%E6%95%B0%E6%8D%AE%E5%BA%93%E8%A1%A8%E5%BB%BA%E8%A1%A8%E8%AF%AD%E5%8F%A53.png)
+![测试数据库表建表语句3](/assets/images/2016/01/test-create-table-3.png)
 
     <?php
         $dsn = 'mysql:dbname=test;host=127.0.0.1';
@@ -148,7 +148,7 @@ keywords: 'lastInsertId函数返回0的原因,PHP,PDO,lastInsertId retur 0,lasti
 
 ### 主键不是ID字段，不使用自增约束。
 
-![测试数据库表建表语句4](http://7u2eqw.com1.z0.glb.clouddn.com/%E6%B5%8B%E8%AF%95%E6%95%B0%E6%8D%AE%E5%BA%93%E8%A1%A8%E5%BB%BA%E8%A1%A8%E8%AF%AD%E5%8F%A54.png)
+![测试数据库表建表语句4](/assets/images/2016/01/test-create-table-4.png)
 
     <?php
         $dsn = 'mysql:dbname=test;host=127.0.0.1';
@@ -188,7 +188,7 @@ keywords: 'lastInsertId函数返回0的原因,PHP,PDO,lastInsertId retur 0,lasti
 ## 查看PHP源码
 可以看到，有些例子返回0，有些例子返回最新的ID。那么lastInsertId什么情况下会返回0呢？在网上搜了很多资料，并没有发现想要的答案，翻开PHP源码，发现函数`last_insert_id`的实现源码是这样的：
 
-![函数last_insert_id源码](http://7u2eqw.com1.z0.glb.clouddn.com/%E5%87%BD%E6%95%B0last_insert_id%E6%BA%90%E7%A0%81.jpg)
+![函数last_insert_id源码](/assets/images/2016/01/last-insert-id-src.jpg)
 
 可以看到，函数返回的id的值是调用mysql api中的`mysql_insert_id`函数返回的值。
 

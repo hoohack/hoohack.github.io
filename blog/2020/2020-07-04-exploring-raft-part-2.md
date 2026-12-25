@@ -11,7 +11,7 @@ keywords: 'Raft,Consensus,Consensus algorithms,log replication,leader election,S
 
 > 声明：本系列文章面向的读者需要看过Raft论文或者对Raft有一定的了解，如果没有看过论文或者不了解Raft，建议先去学习后再来看，否则会比较难懂。
 
-紧接着[上一篇](https://www.hoohack.me/blog/2020/2020-06-21-exploring-raft-part-one/)的内容，继续探索Raft的leader选举、日志复制、安全性等等实现细节。
+紧接着[上一篇](/blog/2020/2020-06-21-exploring-raft-part-one/)的内容，继续探索Raft的leader选举、日志复制、安全性等等实现细节。
 
 ## Raft基础
 一个Raft集群通常包含多个机器，比较普遍的Raft集群组成是2F+1，F代表的是可以发生失败的机器数量。比如集群有5台机器，那么Raft只能容忍两台服务失败，如果三台服务不能工作了，那么整个集群也就失败了。大多数Raft集群的机器数量都是5个。
@@ -20,7 +20,7 @@ keywords: 'Raft,Consensus,Consensus algorithms,log replication,leader election,S
 
 
 
-![Raft三种状态转换图](https://www.hoohack.me/assets/images/2020/07/raft-state-exchange.jpg)
+![Raft三种状态转换图](/assets/images/2020/07/raft-state-exchange.jpg)
 
 - leader接收所有的请求，如果client请求到了follower，那么follower会将请求转发到leader
 - follower只是接收来自leader和candidate的请求，不会主动发起请求。如果follower没有收到任何通信或信号，转变为candidate，然后重新进行一轮新的选举
@@ -30,7 +30,7 @@ Raft把时间按照term划分，每个term以一次选举开始，如果某一�
 
 简单地说，在Raft中，是以term做时间单位。如下图所示：
 
-![Raft时间单位](https://www.hoohack.me/assets/images/2020/07/raft-time-unit.jpg)
+![Raft时间单位](/assets/images/2020/07/raft-time-unit.jpg)
 
 每一个服务器都会保存当前的term序号，当前的term序号会在服务器通信之间传递。如果服务器收到的请求包含了旧的term，服务器会拒绝该请求。
 
@@ -61,7 +61,7 @@ Raft是保证分布式系统数据一致性的协议，主要的工作就是接�
 ### 日志复制流程
 论文里面多次提到的log是RAFT系统中要同步的数据，称为日志条目，日志的格式如下图所示，每个日志包含要执行的指令、term和日志的下标，保存term的目的是为了及时发现日志之间的不一致性。
 
-![Raft日志格式](https://www.hoohack.me/assets/images/2020/07/raft-log-structure.jpg)
+![Raft日志格式](/assets/images/2020/07/raft-log-structure.jpg)
 
 leader选举出来后，leader就开始正常工作，接受来自客户端的请求，客户端的请求包含了需要执行的指令，leader收到客户端的指令后，把指令作为日志条目(log entry)保存起来，同时发送Append请求到所有的follower，通知它们同步该日志条目，同步完成后，请求返回成功。如果大多数服务器都完成了日志的同步，leader认为这个指令是可以commit的，commit时会检查所有的日志，会将上一个term产生的可提交的日志一并提交（下面会提到），然后leader就会将可提交的日志里面的指令执行到状态机，并把返回结果给客户端。
 
@@ -71,7 +71,7 @@ leader选举出来后，leader就开始正常工作，接受来自客户端的�
 
 上面描述的日志复制流程如下图所示：
 
-![Raft日志复制流程](https://www.hoohack.me/assets/images/2020/07/raft-leader-log-replicate.jpg)
+![Raft日志复制流程](/assets/images/2020/07/raft-leader-log-replicate.jpg)
 
 - 1、client发起指令
 - 2、leader收到指令，发起Append请求到所有follower
@@ -127,7 +127,7 @@ leader为每个follower维护一个nextIndex（leader即将发给follower的下�
 ### 提交之前term的日志条目
 前面提到，如果一个日志被复制到大多数机器，那么leader就认为该日志是可提交的，但是，如果leader提交该日志前崩溃了，就会出现意想不到的现象，举个例子：
 
-![leader在提交前挂了](https://www.hoohack.me/assets/images/2020/07/raft-leader-crash-before-commit.jpg)
+![leader在提交前挂了](/assets/images/2020/07/raft-leader-crash-before-commit.jpg)
 
 如图所示的场景：
 a、S1被选中leader，在index=2处复制日志进行到一半（只在S2进行了）
@@ -205,7 +205,7 @@ Q2：日志匹配特性与leader提交时要提交上一个term可提交的日�
 
 举个例子，如图所示：
 
-![Raft日志复制解释](https://www.hoohack.me/assets/images/2020/07/raft-log-match.jpg)
+![Raft日志复制解释](/assets/images/2020/07/raft-log-match.jpg)
 
 假设有5台机器，如果在term2时，S1是leader，大多数机器都复制了下标2的日志，此时S4、S5并没有数据，提交之前S1挂了，然后term3时S3被选为leader，大多数机器都复制了下标3的日志，此时leader（S3）提交了下标3的日志，但是不提交下标2的数据。那么S4只能收到index=3，term=3的数据，那么就会出现S1、S4的index=3，term=3之前的日志数据不一致了。
 

@@ -49,7 +49,7 @@ keywords: 'PHP,PHP扩展,sphinx php安装,sphinx,SphinxClient,sphinx扩展,Opens
 ### 测试安装结果
 重启php，输入`php -m | grep 'sphinx'`查看是否安装成功。
 
-![sphinx-result](http://7u2eqw.com1.z0.glb.clouddn.com/sphinx-result.png)
+![sphinx-result](/assets/images/2016/03/sphinx-result.png)
 
 ## 错误解决
 在安装的过程中，遇到一个比较二的错误。加了`extension=sphinx.so`，运行`php -m`的时候一直报错。错误信息如下:

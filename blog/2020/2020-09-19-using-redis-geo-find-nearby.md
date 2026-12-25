@@ -49,15 +49,15 @@ GEORADIUSBYMEMBER：与`GEORADIUS`命令类似，给定中心位置，查询附�
 
 **使用GEOADD添加地理位置坐标**
 
-![geoadd](https://www.hoohack.me/assets/images/2020/09/geoadd.jpg)
+![geoadd](/assets/images/2020/09/geoadd.jpg)
 
 **使用GEORADIUS查找附近的人**
 
-![georadius](https://www.hoohack.me/assets/images/2020/09/georadius.jpg)
+![georadius](/assets/images/2020/09/georadius.jpg)
 
 **使用GEORADIUSBYMEMBER查找附近的人**
 
-![georadiusbymember](https://www.hoohack.me/assets/images/2020/09/georadiusbymember.jpg)
+![georadiusbymember](/assets/images/2020/09/georadiusbymember.jpg)
 
 ## 使用注意事项
 1、异常
@@ -68,7 +68,7 @@ GEORADIUSBYMEMBER：与`GEORADIUS`命令类似，给定中心位置，查询附�
 
 Redis的Geo只提供了六个命令，没有提供删除地理位置的指令，而Redis-geo的底层数据结构是ZSET，因此可以通过ZREM命令来删除某个成员的位置元素。
 
-![zrem-geo](https://www.hoohack.me/assets/images/2020/09/zrem-geo.jpg)
+![zrem-geo](/assets/images/2020/09/zrem-geo.jpg)
 
 3、单位
 
@@ -91,7 +91,7 @@ Redis的Geo功能底层使用的数据结构是ZSET，算法是geohash算法。
 
 Z阶曲线如下所示，曲线看起来比较清晰，生成一个Z阶曲线只需要把每个Z的首尾相连即可。
 
-![Z-line](https://www.hoohack.me/assets/images/2020/09/Z-line.jpg)
+![Z-line](/assets/images/2020/09/Z-line.jpg)
 
 ### Geohash描述
 
@@ -182,15 +182,15 @@ Geohash有两个特点：
 
 编码后得到的经纬度二进制再进行重新组合，每一个经纬度都是一组数据，纬度放奇数位，经度保存在偶数位，从左到右，下标从0开始，组合后的编码序列：11100 11000 00000 00111，转化为十进制后，分别是28 24 0 13，根据Geohas使用的Base32编码，得到的编码字符串是ws0e。
 
-![base32](https://www.hoohack.me/assets/images/2020/09/base32.png)
+![base32](/assets/images/2020/09/base32.png)
 
 验证编码结果：
 
-![geohash](https://www.hoohack.me/assets/images/2020/09/geohash.jpg)
+![geohash](/assets/images/2020/09/geohash.jpg)
 
 至于为什么要把经纬度分别安排在奇数和偶数位，前面提到，Geohash是基于Z阶曲线实现的，如下图所示，Z阶曲线实现中，空间被划分为多个网格，x 轴就是纬度，y轴就是经度。经度放偶数位，纬度放奇数位就是这样而来的。
 
-![z-line-grid](https://www.hoohack.me/assets/images/2020/09/z-line-grid.jpg)
+![z-line-grid](/assets/images/2020/09/z-line-grid.jpg)
 
 ## Redis中查找距离
 

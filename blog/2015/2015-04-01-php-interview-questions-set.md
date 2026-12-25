@@ -82,13 +82,13 @@ if (strpos(“abc”, “a”) == true){ // 这部分永不会被执行，因为
 A:
 
 >header() 可以用来使浏览器转向到另一个页面，例如：
-`header(“Location: https://www.hoohack.me/”);`
+`header(“Location: https://hoohack.github.io/”);`
 
 ##Q:include 和 include_once 、require 和 require_once有什么分别？
 
 A:
 
-[`PHP中require、include、require_once和include_once的区别`](https://www.hoohack.me/2015/01/10/php-require-include-require_once-include_once/)
+[`PHP中require、include、require_once和include_once的区别`](/blog/2015/2015-01-10-php-require-include-require_once-include_once/)
 
 ##Q:mysql_fetch_row() 和 mysql_fetch_array() 有什么分别？
 

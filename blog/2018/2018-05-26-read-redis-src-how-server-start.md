@@ -111,7 +111,7 @@ main函数会设置beforeSleep和afterSleep回调函数，然后调用aeMain函�
 
 综上所述，服务器整个启动简化流程图如下：
 
-![redisServer](https://www.hoohack.me/assets/images/2018/05/redis-start.png)
+![redisServer](/assets/images/2018/05/redis-start.png)
 
 原创文章，文笔有限，才疏学浅，文中若有不正之处，万望告知。
 

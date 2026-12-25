@@ -10,7 +10,7 @@ keywords: '网络编程,服务器编程,LinuxC,socket,tcp/ip'
 ---
 
 
-[上篇](https://www.hoohack.me/2018/09/05/webserver-zero-to-one-basic)介绍了socket编程的准备知识，是不是有一种很想马上就开始了解网络编程，甚至开始写点代码的感觉，别着急，网络编程中还有一个比较重要的概念是TCP/IP，中文名称叫网络传输协议，本质上，TCP/IP是一种协议，同时也是网络编程中最重要的协议之一。TCP/IP涉及到的内容实在太多，无奈笔者才疏学浅，无法把整个TCP/IP介绍给大家，这篇文章的目的主要是基于上一篇文章的前提下，介绍TCP连接三次握手和断开连接四次挥手究竟做了什么？socket的状态有哪些？在各个API执行的过程中，socket的状态是怎么变化的？希望通过这篇文章，能让大家对在TCP连接建立与断开过程中，socket的整个状态变化流程有更深入的了解。
+[上篇](/blog/2018/2018-09-05-webserver-zero-to-one-basic/)介绍了socket编程的准备知识，是不是有一种很想马上就开始了解网络编程，甚至开始写点代码的感觉，别着急，网络编程中还有一个比较重要的概念是TCP/IP，中文名称叫网络传输协议，本质上，TCP/IP是一种协议，同时也是网络编程中最重要的协议之一。TCP/IP涉及到的内容实在太多，无奈笔者才疏学浅，无法把整个TCP/IP介绍给大家，这篇文章的目的主要是基于上一篇文章的前提下，介绍TCP连接三次握手和断开连接四次挥手究竟做了什么？socket的状态有哪些？在各个API执行的过程中，socket的状态是怎么变化的？希望通过这篇文章，能让大家对在TCP连接建立与断开过程中，socket的整个状态变化流程有更深入的了解。
 
 ### 几个术语
 
@@ -36,7 +36,7 @@ FIN : 结束标志，FINISH，用来结束一个TCP会话，但对应端口仍�
 
 整个建立连接过程至少需要三个分节，因此被称为TCP三路握手。下面是TCP三次握手的流程图：
 
-![tcp-status](https://www.hoohack.me/assets/images/2018/09/tcp-3shake.gif)
+![tcp-status](/assets/images/2018/09/tcp-3shake.gif)
 
 
 
@@ -54,7 +54,7 @@ TCP通过三次握手建立连接，然而，断开连接需要四次握手，TC
 
 整个连接过程中，每一端的关闭和确认关闭都各自需要一个FIN和ACK分节，整个过程通常共需要4个分节，因此也称为TCP四次握手。下面是TCP关闭连接四次握手的流程图：
 
-![tcp-status](https://www.hoohack.me/assets/images/2018/09/tcp-4shake.gif)
+![tcp-status](/assets/images/2018/09/tcp-4shake.gif)
 
 
 
@@ -92,7 +92,7 @@ CLOSED：连接完全关闭
 
 先来看看下面这张图，是UNIX网络编程中，TCP状态变化的经典流程图：
 
-![TCP-status](https://www.hoohack.me/assets/images/2018/09/tcp-classic.png)
+![TCP-status](/assets/images/2018/09/tcp-classic.png)
 
 在server端，调用socket函数创建一个sockect，函数返回一个socket文件描述符，调用bind函数绑定ip地址和端口，之后调用listen函数，scokect变成正在监听的socket，进入LISTEN状态，并调用accept等待请求（想要测试LISTEN状态，可以建立socket=>bind=>listen，然后sleep10秒之后退出，启动server之后马上用netstat命令可以看到）
 
@@ -118,7 +118,7 @@ CLOSED：连接完全关闭
 
 看完上面的一大段文字可能有点枯燥，甚至有点懵，来看看这张动画图：
 
-![tcp-status](https://www.hoohack.me/assets/images/2018/09/tcp-status.gif)
+![tcp-status](/assets/images/2018/09/tcp-status.gif)
 
 ### 总结
 

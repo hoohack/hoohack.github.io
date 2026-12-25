@@ -61,7 +61,7 @@ trim、ltrim、rtrim三个函数都是调用了php_do_trim函数，区别在于�
 
 php_trim函数执行的流程图如下：
 
-![trim流程图](http://7u2eqw.com1.z0.glb.clouddn.com/trim.png)
+![trim流程图](/assets/images/2016/05/trim.png)
 
  
 

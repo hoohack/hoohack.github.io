@@ -72,7 +72,7 @@ Redis的内存回收主要分为过期删除策略和内存淘汰策略两部分
 
 从结构定义中我们可以发现，对于每一个Redis数据库，都会使用一个字典的数据结构来保存每一个键值对，dict的结构图如下：
 
-![dict struct](https://www.hoohack.me/assets/images/2019/06/redis_dict_struct.png)
+![dict struct](/assets/images/2019/06/redis_dict_struct.png)
 
 以上就是过期策略实现时用到比较核心的数据结构。程序=数据结构+算法，介绍完数据结构以后，接下来继续看看处理的算法是怎样的。
 
@@ -94,7 +94,7 @@ redisDb定义的第二个属性是expires，它的类型也是字典，Redis会�
 以上这些操作都会将过期的key保存到expires。redis会定期从expires字典中清理过期的key。
 
 #### Redis清理过期key的时机
-1、Redis在启动的时候，会注册两种事件，一种是时间事件，另一种是文件事件。（可参考[启动Redis的时候，Redis做了什么](https://www.hoohack.me/blog/2018/2018-05-26-read-redis-src-how-server-start)）时间事件主要是Redis处理后台操作的一类事件，比如客户端超时、删除过期key；文件事件是处理请求。
+1、Redis在启动的时候，会注册两种事件，一种是时间事件，另一种是文件事件。（可参考[启动Redis的时候，Redis做了什么](/blog/2018/2018-05-26-read-redis-src-how-server-start/)）时间事件主要是Redis处理后台操作的一类事件，比如客户端超时、删除过期key；文件事件是处理请求。
 
 在时间事件中，redis注册的回调函数是serverCron，在定时任务回调函数中，通过调用databasesCron清理部分过期key。（这是定期删除的实现。）
 ```c  
@@ -220,7 +220,7 @@ Redis会在每一次处理命令的时候（processCommand函数调用freeMemory
 
 如果当前的内存使用率较大，那么就需要查看是否有配置最大内存，如果有且内存超了，那么就可以初步判定是内存回收机制导致key设置不成功，还需要查看内存淘汰算法是否noeviction或者allkeys-random，如果是，则可以确认是redis的内存回收机制导致。如果内存没有超，或者内存淘汰算法不是上面的两者，则还需要看看key是否已经过期，通过ttl查看key的存活时间。如果运行了程序，set没有报错，则ttl应该马上更新，否则说明set失败，如果set失败了那么就应该查看操作的程序代码是否正确了。
 
-![trouble_process](https://www.hoohack.me/assets/images/2019/06/trouble_process.png)
+![trouble_process](/assets/images/2019/06/trouble_process.png)
 
 ## 总结
 Redis对于内存的回收有两种方式，一种是过期key的回收，另一种是超过redis的最大内存后的内存释放。
@@ -233,7 +233,7 @@ Redis对于内存的回收有两种方式，一种是过期key的回收，另一
 
 对于第二种情况，redis会在每次处理redis命令的时候判断当前redis是否达到了内存的最大限制，如果达到限制，则使用对应的算法去处理需要删除的key。
 
-![理解Redis内存回收机制](https://www.hoohack.me/assets/images/2019/06/understanding-redis-recall.png)
+![理解Redis内存回收机制](/assets/images/2019/06/understanding-redis-recall.png)
 
 看完这篇文章后，你能回答文章开头的面试题了吗？
 

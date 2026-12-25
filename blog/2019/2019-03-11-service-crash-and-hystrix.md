@@ -16,7 +16,7 @@ keywords: 'Hystrix,服务雪崩,服务熔断,服务隔离,高可用分析'
 举一个自己遇到的真实的例子。
 接口A依赖了服务B，接口A的部署情况是有两个机房部署，服务B的部署情况也是两个机房部署。用户请求接口失败会重试，部署架构图如下：
 
-![服务部署架构](https://www.hoohack.me/assets/images/2019/03/ServiceStructure.png)
+![服务部署架构](/assets/images/2019/03/ServiceStructure.png)
 
 
 
@@ -113,7 +113,7 @@ Hystrix是一个通过增加延迟容错和容错逻辑来控制分布式服务�
 
 ### Hystrix的工作流程
 
-![服务部署架构](https://www.hoohack.me/assets/images/2019/03/HystrixWorkFlow.png)
+![服务部署架构](/assets/images/2019/03/HystrixWorkFlow.png)
 
 上面这个图是从Hystrix的官方文档中找到的，能看懂这个文档几乎就能看懂Hystrix是怎么执行的了。通过图中的顺序来解读Hystrix的执行流程。
 

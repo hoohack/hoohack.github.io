@@ -9,7 +9,7 @@ excerpt: 'redis,c,源码分析,源码学习,redis源码,redis 4.0源码,get-set�
 keywords: 'redis,c,源码分析,源码学习,redis源码,redis 4.0源码,get-set调用链路'
 ---
 
-[上一篇文章](https://www.hoohack.me/2018/05/26/read-redis-src-how-server-start)介绍了redis-server的启动过程，服务端启动之后，就启动事件循环机制监听新事件的到来，此时不同的客户端就可以通过发送指令的方式请求server并得到处理结果的回复。在开发过程中，用到最多的就是get和set命令，那么，当我们输入get/set命令时，redis做了什么呢？
+[上一篇文章](/blog/2018/2018-05-26-read-redis-src-how-server-start/)介绍了redis-server的启动过程，服务端启动之后，就启动事件循环机制监听新事件的到来，此时不同的客户端就可以通过发送指令的方式请求server并得到处理结果的回复。在开发过程中，用到最多的就是get和set命令，那么，当我们输入get/set命令时，redis做了什么呢？
 
 ## redis-cli启动
 
@@ -455,15 +455,15 @@ void setKey(redisDb *db, robj *key, robj *val) {
 `setGenericCommand`调用`setKey`函数将**key-value**的键值对添加到数据库，setKey调用`dictFind`函数查找key是否在数据库，如果在数据库，就用value覆盖旧值，否则将key-value添加到数据库。对于本文的例子，因为**username:1234**这个key不存在，`dictFind`查找返回的是空，因此函数`dbAdd`被调用，`dbAdd`函数只会在key不存在当前数据库的情况下被调用。
 
 redis中的键值对都会保存到dict（字典对象）数据结构中。
-dict数据结构的介绍可见之前的文章：[dict字典的实现](https://www.hoohack.me/2018/01/07/read-redis-src-dict)。具体操作API实现直接看代码：[dict.c](https://github.com/hoohack/read-redis-src/blob/master/redis-4.0/src/dict.c)。
+dict数据结构的介绍可见之前的文章：[dict字典的实现](/blog/2018/2018-01-07-read-redis-src-dict/)。具体操作API实现直接看代码：[dict.c](https://github.com/hoohack/read-redis-src/blob/master/redis-4.0/src/dict.c)。
 
 追踪dbAdd函数代码细节可以发现，调用了`dictAdd`函数执行具体的操作，`_dictKeyIndex`函数为key返回合适的字典数组下标，然后分配内存保存新节点，将节点添加到哈希表中，并设置key和value的具体值。操作成功后，返回**DICT_OK**，否则返回**DICT_ERR**。
 
 现在，username:1234已经设置了值，如果再次调用命令：`get username:1234`，过程跟上面描述的一样，到了`dictFind`阶段，函数能在数据库中找到`key username:1234`，函数返回的结果不为空，因此调用dictGetVal函数获取key的值，然后调用`addReply`返回对象的值。
 
-至此，set/get命令的整个流程到此结束，通读一遍可能还会有点懵逼，因此根据本次分享的内容再加一个图，看完这个图再回顾整个流程可以加深理解。[查看大图](https://www.hoohack.me/assets/images/2018/06/redis-call-strace.jpg)
+至此，set/get命令的整个流程到此结束，通读一遍可能还会有点懵逼，因此根据本次分享的内容再加一个图，看完这个图再回顾整个流程可以加深理解。[查看大图](/assets/images/2018/06/redis-call-strace.jpg)
 
-![redis调用链路](https://www.hoohack.me/assets/images/2018/06/redis-call-strace.jpg)
+![redis调用链路](/assets/images/2018/06/redis-call-strace.jpg)
 
 
 ## 总结

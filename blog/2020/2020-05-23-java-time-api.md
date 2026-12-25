@@ -178,7 +178,7 @@ public static boolean isFirstDayOfMonth(String ymd) {
 
 ## 总结
 
-![理解Java8中的时间API](https://www.hoohack.me/assets/images/2020/05/understand-java-8-time.png)
+![理解Java8中的时间API](/assets/images/2020/05/understand-java-8-time.png)
 
 Java新的时间API很强大，这里只能举几个自己遇到比较多的场景给大家介绍，所讲的只是最基础最皮毛的东西，要熟练的掌握所有的细节，还是需要去看看API或源码的实现，然后在平时具体的需求场景中慢慢积累。
 

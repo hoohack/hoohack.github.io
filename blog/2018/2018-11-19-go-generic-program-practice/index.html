@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="GO语言泛型编程实践" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2018/2018-11-19-go-generic-program-practice/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2018/2018-11-19-go-generic-program-practice/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2018/2018-11-19-go-generic-program-practice/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>GO语言泛型编程实践 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -84,7 +85,7 @@ printf(&quot;f1: %f, f2: %f\n&quot;, f1, f2);
 printf(&quot;str1: %s, str2: %s\n&quot;, str1, str2);
 }</p>
 <p>编译执行后结果如下：</p>
-<p><img src="https://user-gold-cdn.xitu.io/2018/11/20/1672eea18fa6c4e3?w=325&amp;h=72&amp;f=png&amp;s=3730" alt=""></p>
+<p><img src="/assets/images/2018/11/swap-result.png" alt=""></p>
 <p>泛型版本的交换函数实现的关键是void *和memcpy函数，是拷贝内存的操作，因为数据在内存中都是保存二进制，只要操作交换的类型是一致的，那么通过memcpy会拷贝类型占用字节大小的数据，从而实现同类型的数据交换。需要注意一点的是，C语言下的泛型编程是不安全的，比如在这个交换函数中，如果操作了不同类型数据的交换，比如short和int的交换：</p>
 <p>short a = 1;
 int b = 5;
@@ -142,30 +143,17 @@ fmt.Printf(&quot;pointer to integer %d\n&quot;, *t) // t has type *int
 <p>通过这次的小实践，除了对泛型编程有了更多的了解，学习到了Go语言的泛型编程原理，认识到interface{}也算是Go语言中的一个亮点，同时对计算机底层操作数据的本质也有所了解，程序的数据是在底层是一堆二进制，解析数据不是去识别数据的类型，而是程序根据变量的类型读取对应的字节，然后采取不同的方式去解析它。所谓类型， 只是读取内存的方式不同罢了。</p>
 <p>原创文章，文笔有限，才疏学浅，文中若有不正之处，万望告知。</p>
 <p>如果本文对你有帮助，请点个赞吧，谢谢^_^</p>
-<p><img src="https://user-gold-cdn.xitu.io/2018/9/27/16618367007a1173?w=258&amp;h=258&amp;f=jpeg&amp;s=28215" alt=""></p>
+<p><img src="/assets/images/qrcode1.jpg" alt=""></p>
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

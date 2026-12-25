@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="［PHP源码阅读］explode和implode函数" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2016/2016-05-20-php-source-code-explode-implode/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2016/2016-05-20-php-source-code-explode-implode/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2016/2016-05-20-php-source-code-explode-implode/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>［PHP源码阅读］explode和implode函数 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -43,19 +44,19 @@
 <p>先来看看不设置limit的情况</p>
 <p>$arr = explode(',', $str);
 print_r($arr);</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/6796-30c49b2b3d81bfb051e254017e4d76c4.jpg" alt="运行结果1"></p>
+<p><img src="/assets/images/2016/05/run-result-1.jpg" alt="运行结果1"></p>
 <p>limit为正数时，limit设为1，最多返回1个元素。</p>
 <p>$arr = explode(',', $str, 1);
 print_r($arr);</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/4358-6ad1b98442b3ef5ea3d67b674b125713.jpg" alt="运行结果2"></p>
+<p><img src="/assets/images/2016/05/run-result-2.jpg" alt="运行结果2"></p>
 <p>limit为负数，limit为-1，返回最后的1个元素外的所有元素。</p>
 <p>$arr = explode(',', $str, -1);
 print_r($arr);</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/4967-2e536e38a07189ef6dfc98509247c2c7.jpg" alt="运行结果3"></p>
+<p><img src="/assets/images/2016/05/run-result-3.jpg" alt="运行结果3"></p>
 <p>limit为0，当作1处理。</p>
 <p>$arr = explode(',', $str, 0);
 print_r($arr);</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/4358-6ad1b98442b3ef5ea3d67b674b125713.jpg" alt="运行结果4"></p>
+<p><img src="/assets/images/2016/05/run-result-2.jpg" alt="运行结果4"></p>
 <h3 id="explode%E6%89%A7%E8%A1%8C%E6%AD%A5%E9%AA%A4" tabindex="-1">explode执行步骤</h3>
 <blockquote>
 <p>1、接收参数，处理参数为空的情况</p>
@@ -63,7 +64,7 @@ print_r($arr);</p>
 <p>3、根据limit的值调用不同的函数分隔字符串</p>
 </blockquote>
 <p><a href="https://github.com/read-php-src/read-php-src/blob/master/ext/standard/string.c#L1094">explode</a>函数的核心实现是<a href="https://github.com/read-php-src/read-php-src/blob/master/ext/standard/string.c#L1015">php_explode</a>函数，下面是该函数的执行流程图：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/explode.png" alt="explode流程"></p>
+<p><img src="/assets/images/2016/05/explode.png" alt="explode流程"></p>
 <p>php_explode函数核心代码：</p>
 <p>if (p2 == NULL) {
 // 找不到分隔符，直接返回整个字符串
@@ -115,7 +116,7 @@ $str = implode($arr, '-'); // 输出&quot;hello-world&quot;</p>
 <p>4、调用php_implode函数做字符串的连接。</p>
 </blockquote>
 <p>在<a href="https://github.com/read-php-src/read-php-src/blob/master/ext/standard/string.c#L1235">implode</a>函数设置完参数之后，底层就调用<a href="https://github.com/read-php-src/read-php-src/blob/master/ext/standard/string.c#L1143">php_implode</a>函数进行字符串连接，php_implode函数的执行流程图如下：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/implode.png" alt="implode流程"></p>
+<p><img src="/assets/images/2016/05/implode.png" alt="implode流程"></p>
 <p>php_implode函数核心代码：</p>
 <p>// 遍历数组的每一个元素，判断其类型，然后调用smart_str_appendl函数将值追加到字符串中
 while (zend_hash_get_current_data_ex(Z_ARRVAL_P(arr), (void **) &amp;tmp, &amp;pos) == SUCCESS) {
@@ -180,26 +181,13 @@ smart_str_0(&amp;implstr);</p>
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

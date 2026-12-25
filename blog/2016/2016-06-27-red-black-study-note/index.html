@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="红黑树探索笔记" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2016/2016-06-27-red-black-study-note/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2016/2016-06-27-red-black-study-note/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2016/2016-06-27-red-black-study-note/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>红黑树探索笔记 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -54,10 +55,10 @@
 <li>对每个节点来说，从节点到叶子节点的路径包含相同数目的黑色节点。</li>
 </ol>
 <p>下面是一个红黑树的例子</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/red-black-tree.png" alt="red-black-tree-demo"></p>
+<p><img src="/assets/images/2016/06/red-black-tree.png" alt="red-black-tree-demo"></p>
 <h3 id="%E7%BA%A2%E9%BB%91%E6%A0%91%E7%9A%84%E6%97%8B%E8%BD%AC" tabindex="-1">红黑树的旋转</h3>
 <p>旋转操作在树的数据结构里面很经常出现，比如 AVL 树，红黑树等等。很多人都了解旋转的操作是怎么进行的（HOW），在网上能找到很多资料描述旋转的步骤，但是却没有人告诉我为什么要进行旋转（WHY）？为什么要这样旋转？通过与朋友交流，对于红黑树来说，之所以要旋转是因为左右子树的高度不平衡，即左子树比右子树高或者右子树比左子树高。那么，以左旋为例，通过左旋转，就可以将左子树的黑高 +1，同时右子树的黑高 -1，从而恢复左右子树黑高平衡。</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/rotate.png" alt="rotate-demo"></p>
+<p><img src="/assets/images/2016/06/rotate.png" alt="rotate-demo"></p>
 <p>以右旋为例，α 和 β 为 x 的左右孩子，γ 为 y 的右孩子，因为 y 的左子树比右子树高度多一，因此以 y 为根的子树左右高度不平衡，那么以 y-x 为轴左旋使其左右高度平衡，左旋之后 y 和 β 同时成为 x 的右孩子，然而因为要旋转的是 x 和 y 结点，因此就让 β 成为 y 的左孩子即可。</p>
 <p>旋转的算法复杂度：从图示可知，旋转的操作只是做了修改指针的操作，因此算法复杂度是 O(1)。</p>
 <h3 id="%E7%BA%A2%E9%BB%91%E6%A0%91%E7%9A%84%E7%AE%97%E6%B3%95%E5%A4%8D%E6%9D%82%E5%BA%A6%E5%88%86%E6%9E%90" tabindex="-1">红黑树的算法复杂度分析</h3>
@@ -101,7 +102,7 @@
     RB-INSERT-FIXUP(T, node)
 </code></pre>
 <h3 id="%E6%8F%92%E5%85%A5%E7%AE%97%E6%B3%95%E6%B5%81%E7%A8%8B%E5%9B%BE" tabindex="-1">插入算法流程图</h3>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/red-black-tree-insert.png" alt="red-black-tree-insert"></p>
+<p><img src="/assets/images/2016/06/red-black-tree-insert.png" alt="red-black-tree-insert"></p>
 <h3 id="%E6%8F%92%E5%85%A5%E7%9A%84%E4%BF%AE%E5%A4%8D" tabindex="-1">插入的修复</h3>
 <p>插入之后，如果新结点（node）的父结点（parent）或者根节点（root）是红色，那么就会违反了红黑树的性质 4 或性质 2。对于后者，只需要直接将 root 变黑即可。</p>
 <p>而前者，违反了性质 4 的，即红黑树出现了连续两个红结点的情况。修复的变化还要看父结点是祖父结点的左孩子还是右孩子，左右两种情况是对称的，此处看父结点是祖父结点的左孩子的情况。要恢复红黑树的性质，那么就需要将 parent 的其中一个变黑，这样的话，该结点所在的子树的黑高 +1，这样就会破坏了性质 5，违背了初衷。因此需要将 parent-&gt;parent(grandparent)的另一个结点（uncle 结点）的黑高也 +1 来维持红黑树的性质。</p>
@@ -131,7 +132,7 @@ else
 same as then clause with &quot;right&quot; and &quot;left&quot; exchanged</p>
 <p>T.root.color = BLACK</p>
 <h3 id="%E6%8F%92%E5%85%A5%E4%BF%AE%E5%A4%8D%E7%AE%97%E6%B3%95%E7%9A%84%E6%B5%81%E7%A8%8B%E5%9B%BE" tabindex="-1">插入修复算法的流程图</h3>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/red-black-tree-insert-fixup.png" alt="red-black-insert-fixup"></p>
+<p><img src="/assets/images/2016/06/red-black-tree-insert-fixup.png" alt="red-black-insert-fixup"></p>
 <h3 id="%E6%8F%92%E5%85%A5%E7%9A%84%E7%AE%97%E6%B3%95%E5%A4%8D%E6%9D%82%E5%BA%A6%E5%88%86%E6%9E%90" tabindex="-1">插入的算法复杂度分析</h3>
 <p>插入的步骤主要有两步</p>
 <p>a. 找到新结点的插入位置
@@ -187,7 +188,7 @@ RB-DELETE-FIXUP(T, need_fixup_node)</p>
 <p>注：笔者参考的是算法导论的伪代码，但是在实现的时候，因为用 NULL 表示空结点，如果需要修复的结点 need_fixup_node为空时无法拿到其父结点，因此保存了其父结点 need_fixup_node_parent 及其所在方向 direction，为删除修复时访问其父结点及其方向时做调整。</p>
 </blockquote>
 <h3 id="%E5%88%A0%E9%99%A4%E6%93%8D%E4%BD%9C%E6%B5%81%E7%A8%8B%E5%9B%BE" tabindex="-1">删除操作流程图</h3>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/red-black-tree-delete.png" alt="red-black-delete"></p>
+<p><img src="/assets/images/2016/06/red-black-tree-delete.png" alt="red-black-delete"></p>
 <h3 id="%E5%88%A0%E9%99%A4%E7%9A%84%E4%BF%AE%E5%A4%8D%E6%93%8D%E4%BD%9C%E5%88%86%E6%9E%90" tabindex="-1">删除的修复操作分析</h3>
 <p>删除过程中需要保存 successor 的颜色 color，因为删除操作可能会导致红黑树的性质被破坏，而删除操作删除的是 successor。因此，每一次改变 successor 的时候，都要更新 color。</p>
 <p>会导致红黑树性质被破坏的情况就是 successor 的颜色是黑色，当 successor 的颜色是红色的时候，不会破坏红黑树性质，理由如下：</p>
@@ -247,7 +248,7 @@ node = root
 else (same as then clause with “right” and “left” exchanged)
 node.color = BLACK</p>
 <h3 id="%E5%88%A0%E9%99%A4%E4%BF%AE%E5%A4%8D%E7%AE%97%E6%B3%95%E7%9A%84%E6%B5%81%E7%A8%8B%E5%9B%BE" tabindex="-1">删除修复算法的流程图</h3>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/red-black-tree-delete-fixup.png" alt="red-black-delete-fixup"></p>
+<p><img src="/assets/images/2016/06/red-black-tree-delete-fixup.png" alt="red-black-delete-fixup"></p>
 <h3 id="%E5%88%A0%E9%99%A4%E6%93%8D%E4%BD%9C%E7%9A%84%E7%AE%97%E6%B3%95%E5%A4%8D%E6%9D%82%E5%BA%A6%E5%88%86%E6%9E%90" tabindex="-1">删除操作的算法复杂度分析</h3>
 <p>删除的操作主要有查找要删除的结点，删除之后的修复。</p>
 <p>修复红黑树性质主要是旋转和结点上移。对于查找来说，查找的算法复杂度是O(lgn)，旋转的复杂度是O(1)，结点上移，走过的路径最大值就是红黑树的高，因此上移结点的复杂度就是O(lgn)。</p>
@@ -263,26 +264,13 @@ node.color = BLACK</p>
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

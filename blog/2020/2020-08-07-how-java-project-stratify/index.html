@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="Java项目如何分层" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2020/2020-08-07-how-java-project-stratify/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2020/2020-08-07-how-java-project-stratify/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2020/2020-08-07-how-java-project-stratify/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>Java项目如何分层 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -38,7 +39,7 @@
 <pre class="language-java"><code class="language-java"><span class="token annotation punctuation">@RestController</span><br><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">UserController</span> <span class="token punctuation">{</span><br><br>    <span class="token annotation punctuation">@Autowired</span><br>    <span class="token keyword">private</span> <span class="token class-name">UserService</span> userService<span class="token punctuation">;</span><br><br>    <span class="token keyword">public</span> <span class="token class-name">HttpResult</span> <span class="token function">getUserInfo</span><span class="token punctuation">(</span><span class="token class-name">Parameter</span> parameter<span class="token punctuation">)</span> <span class="token punctuation">{</span><br>        parameter<span class="token punctuation">.</span><span class="token function">validateArgs</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span><br>        <span class="token keyword">return</span> userService<span class="token punctuation">.</span><span class="token function">getUserInfo</span><span class="token punctuation">(</span>parameter<span class="token punctuation">.</span><span class="token function">getUserId</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span><br>    <span class="token punctuation">}</span><br><br><span class="token punctuation">}</span><br><br><span class="token annotation punctuation">@Service</span><br><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">UserService</span> <span class="token punctuation">{</span><br><br>    <span class="token annotation punctuation">@Autowired</span><br>    <span class="token keyword">private</span> <span class="token class-name">UserManager</span> userManager<span class="token punctuation">;</span><br><br>    <span class="token keyword">public</span> <span class="token class-name">UserInfoDTO</span> <span class="token function">getUserInfo</span><span class="token punctuation">(</span><span class="token keyword">long</span> userId<span class="token punctuation">)</span> <span class="token punctuation">{</span><br>        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>userManager<span class="token punctuation">.</span><span class="token function">isExists</span><span class="token punctuation">(</span>userId<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span><br>            <span class="token keyword">return</span> <span class="token keyword">null</span><span class="token punctuation">;</span><br>        <span class="token punctuation">}</span><br><br>        <span class="token keyword">return</span> userManager<span class="token punctuation">.</span><span class="token function">getUserInfo</span><span class="token punctuation">(</span>userId<span class="token punctuation">)</span><span class="token punctuation">;</span><br>    <span class="token punctuation">}</span><br><br><span class="token punctuation">}</span><br><br><span class="token annotation punctuation">@Component</span><br><span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">UserManager</span> <span class="token punctuation">{</span><br><br>    <span class="token annotation punctuation">@Autowired</span><br>    <span class="token keyword">private</span> <span class="token class-name">UserDao</span> userDao<span class="token punctuation">;</span><br><br>    <span class="token keyword">public</span> <span class="token class-name">UserInfoDTO</span> <span class="token function">getUserInfo</span><span class="token punctuation">(</span><span class="token keyword">long</span> userId<span class="token punctuation">)</span> <span class="token punctuation">{</span><br>        <span class="token keyword">try</span> <span class="token punctuation">{</span><br>            <span class="token class-name">Optional</span><span class="token generics"><span class="token punctuation">&lt;</span><span class="token class-name">UserDO</span><span class="token punctuation">></span></span> userDO <span class="token operator">=</span> <span class="token class-name">Optional</span><span class="token punctuation">.</span><span class="token function">ofNullable</span><span class="token punctuation">(</span>userDao<span class="token punctuation">.</span><span class="token function">queryUserById</span><span class="token punctuation">(</span>userId<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span><br>            <span class="token keyword">return</span> userDO<span class="token punctuation">.</span><span class="token function">ifPresent</span><span class="token punctuation">(</span>v <span class="token operator">-></span> <span class="token class-name">UserInfoDTO</span><span class="token punctuation">.</span><span class="token function">build</span><span class="token punctuation">(</span>v<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">orElse</span><span class="token punctuation">(</span><span class="token keyword">null</span><span class="token punctuation">)</span><span class="token punctuation">;</span><br>        <span class="token punctuation">}</span> <span class="token keyword">catch</span><span class="token punctuation">(</span><span class="token class-name">Exception</span> e<span class="token punctuation">)</span> <span class="token punctuation">{</span><br>            log<span class="token punctuation">.</span><span class="token function">error</span><span class="token punctuation">(</span><span class="token string">"exception, {}, "</span><span class="token punctuation">,</span> userId<span class="token punctuation">)</span><span class="token punctuation">;</span><br>        <span class="token punctuation">}</span><br><br>        <span class="token keyword">return</span> <span class="token keyword">null</span><span class="token punctuation">;</span><br>    <span class="token punctuation">}</span><br><br>    <span class="token keyword">public</span> <span class="token keyword">boolean</span> <span class="token function">getUserInfo</span><span class="token punctuation">(</span><span class="token keyword">long</span> userId<span class="token punctuation">)</span> <span class="token punctuation">{</span><br>        <span class="token keyword">try</span> <span class="token punctuation">{</span><br>            <span class="token keyword">return</span> userDao<span class="token punctuation">.</span><span class="token function">countUser</span><span class="token punctuation">(</span>userId<span class="token punctuation">)</span> <span class="token operator">></span> <span class="token number">0</span><span class="token punctuation">;</span><br>        <span class="token punctuation">}</span> <span class="token keyword">catch</span><span class="token punctuation">(</span><span class="token class-name">Exception</span> e<span class="token punctuation">)</span> <span class="token punctuation">{</span><br>            log<span class="token punctuation">.</span><span class="token function">error</span><span class="token punctuation">(</span><span class="token string">"exception, {}, "</span><span class="token punctuation">,</span> userId<span class="token punctuation">)</span><span class="token punctuation">;</span><br>        <span class="token punctuation">}</span><br><br>        <span class="token keyword">return</span> <span class="token boolean">false</span><span class="token punctuation">;</span><br>    <span class="token punctuation">}</span><br><span class="token punctuation">}</span><br><br><span class="token keyword">public</span> <span class="token keyword">interface</span> <span class="token class-name">UserDao</span> <span class="token punctuation">{</span><br><br>    <span class="token annotation punctuation">@Select</span><span class="token punctuation">(</span><span class="token string">"SELECT count(*) FROM t_user WHERE userId = #{userId}"</span><span class="token punctuation">)</span><br>    <span class="token keyword">int</span> <span class="token function">countUser</span><span class="token punctuation">(</span><span class="token annotation punctuation">@Param</span><span class="token punctuation">(</span><span class="token string">"userId"</span><span class="token punctuation">)</span><span class="token keyword">long</span> userId<span class="token punctuation">)</span><span class="token punctuation">;</span><br><br>    <span class="token annotation punctuation">@Select</span><span class="token punctuation">(</span><span class="token string">"SELECT * FROM t_user WHERE userId = #{userId}"</span><span class="token punctuation">)</span><br>    <span class="token class-name">UserDO</span> <span class="token function">queryUserById</span><span class="token punctuation">(</span><span class="token annotation punctuation">@Param</span><span class="token punctuation">(</span><span class="token string">"userId"</span><span class="token punctuation">)</span><span class="token keyword">long</span> userId<span class="token punctuation">)</span><span class="token punctuation">;</span><br><br><span class="token punctuation">}</span><br></code></pre>
 <h2 id="%E9%98%BF%E9%87%8C%E8%A7%84%E8%8C%83" tabindex="-1">阿里规范</h2>
 <p>在互联网里，阿里在Java领域还是比较权威，所以笔者参考的是阿里分层规范，规范如下：</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/08/alibaba-project-stratify.jpg" alt="阿里项目分层规范"></p>
+<p><img src="/assets/images/2020/08/alibaba-project-stratify.jpg" alt="阿里项目分层规范"></p>
 <p>开放接口层:可直接封装Service接口暴露成RPC接口;通过Web封装成http接口;网关控制层等。</p>
 <p>终端显示层:各个端的模板渲染并执行显示层。当前主要是velocity渲染，JS渲染，JSP渲染，移动端展示层等。</p>
 <p>Web层:主要是对访问控制进行转发，各类基本参数校验，或者不复用的业务简单处理等。</p>
@@ -71,26 +72,13 @@
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

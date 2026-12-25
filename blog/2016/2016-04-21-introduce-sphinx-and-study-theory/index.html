@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="［搜索引擎］Sphinx的介绍和原理探索" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2016/2016-04-21-introduce-sphinx-and-study-theory/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2016/2016-04-21-introduce-sphinx-and-study-theory/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2016/2016-04-21-introduce-sphinx-and-study-theory/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>［搜索引擎］Sphinx的介绍和原理探索 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -71,7 +72,7 @@
 例子：有一个1TB大小的表，其中有10亿篇文章，通过用户ID分片到10个MySQL服务器上，在单个用户的查询下当然很快，如果需要实现一个归档分页功能，展示某个用户的所有朋友发表的文章。那么就要同事访问多台MySQL服务器了。这样会很慢。而sphinx只需要创建几个实例，在每个表里映射出经常访问的文章属性，然后就可以进行分页查询了，总共就三行代码的配置。</p>
 <h2 id="how%2F%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8sphinx" tabindex="-1">How/如何使用Sphinx</h2>
 <p>Sphinx工作流程图：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/sphinx%E6%B5%81%E7%A8%8B%E5%9B%BE.png" alt="Sphinx工作流程图"></p>
+<p><img src="/assets/images/2016/04/sphinx-prcess.png" alt="Sphinx工作流程图"></p>
 <p>流程图解释：</p>
 <ul>
 <li>Database：数据源，是Sphinx做索引的数据来源。因为Sphinx是无关存储引擎、数据库的，所以数据源可以是MySQL、PostgreSQL、XML等数据。</li>
@@ -139,11 +140,11 @@ charset_dictpath = /usr/local/mmseg3/etc/
 ngram_len = 0</p>
 <h3 id="%E8%BF%90%E8%A1%8C%E7%A4%BA%E4%BE%8B" tabindex="-1">运行示例</h3>
 <h4 id="%E6%95%B0%E6%8D%AE%E5%BA%93%E6%95%B0%E6%8D%AE" tabindex="-1">数据库数据</h4>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/sphinx%E6%95%B0%E6%8D%AE%E7%A4%BA%E4%BE%8B" alt="数据"></p>
+<p><img src="/assets/images/2016/04/sphinx-data-demo.png" alt="数据"></p>
 <h4 id="%E4%BD%BF%E7%94%A8indexer%E7%A8%8B%E5%BA%8F%E5%81%9A%E7%B4%A2%E5%BC%95" tabindex="-1">使用indexer程序做索引</h4>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/sphinx%20indexer" alt="sphinx indexer"></p>
+<p><img src="/assets/images/2016/04/sphinx-indexer.png" alt="sphinx indexer"></p>
 <h4 id="%E6%9F%A5%E8%AF%A2" tabindex="-1">查询</h4>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/sphinx%20%E6%90%9C%E7%B4%A2%E7%A4%BA%E4%BE%8B" alt="sphinx 搜索示例"></p>
+<p><img src="/assets/images/2016/04/sphinx-search-demo.png" alt="sphinx 搜索示例"></p>
 <p>可以看到，配置文件中的add_time被返回了，如上图的1所示。而sql_query_info返回的信息如上图的2所示。</p>
 <blockquote>
 <p>Sphinx的配置不是很灵活，此处根据工作流程给出各部分的配置，更多的高级配置可以在使用时查阅文档。</p>
@@ -206,26 +207,13 @@ ngram_len是分词的长度。</p>
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

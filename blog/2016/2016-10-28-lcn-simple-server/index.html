@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="[计算机网络]简易http server程序" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2016/2016-10-28-lcn-simple-server/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2016/2016-10-28-lcn-simple-server/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2016/2016-10-28-lcn-simple-server/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>[计算机网络]简易http server程序 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -114,14 +115,14 @@ close(client_fd);
 <p>代码写好之后，运行测试一下，将上面代码保存到server.c，然后编译程序：</p>
 <p>gcc server.c -o server</p>
 <p>./server运行</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/runserver.jpg" alt="runserver"></p>
+<p><img src="/assets/images/2016/10/runserver.jpg" alt="runserver"></p>
 <p>服务器运行，监听9001端口。再用<code>netstat</code>命令查看：
-<img src="http://7u2eqw.com1.z0.glb.clouddn.com/server_netstat.jpg" alt="server_netstat"></p>
+<img src="/assets/images/2016/10/server_netstat.jpg" alt="server_netstat"></p>
 <p>server程序在监听9001端口，运行正确。接着用浏览器访问http://localhost:9001</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/browser_server.jpg" alt="browser_server"></p>
+<p><img src="/assets/images/2016/10/browser_server.jpg" alt="browser_server"></p>
 <p>成功输出了Hello World</p>
 <p>再尝试用<code>telnet</code>去模拟HTTP请求：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/telnet_http.jpg" alt="telnet_http"></p>
+<p><img src="/assets/images/2016/10/telnet_http.jpg" alt="telnet_http"></p>
 <ul>
 <li>1、成功连接</li>
 <li>2、发送HTTP请求</li>
@@ -129,7 +130,7 @@ close(client_fd);
 </ul>
 <p>上面是一个最简单的server程序，代码比较简单，省去一些细节，下面通过代码来学习一下socket的编程细节。</p>
 <h2 id="%E5%90%AF%E5%8A%A8server%E7%9A%84%E6%B5%81%E7%A8%8B" tabindex="-1">启动server的流程</h2>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/server.png" alt="server流程"></p>
+<p><img src="/assets/images/2016/10/server-process.png" alt="server流程"></p>
 <h2 id="socket-%E5%87%BD%E6%95%B0" tabindex="-1">socket 函数</h2>
 <p>创建一个套接字，通过各参数指定套接字的类型。</p>
 <p>int socket(int family, int type, int protocol);</p>
@@ -226,26 +227,13 @@ Hello Server
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

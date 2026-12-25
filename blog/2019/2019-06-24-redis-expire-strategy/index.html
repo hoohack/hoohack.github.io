@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="理解Redis的内存回收机制" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2019/2019-06-24-redis-expire-strategy/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2019/2019-06-24-redis-expire-strategy/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2019/2019-06-24-redis-expire-strategy/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>理解Redis的内存回收机制 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -64,7 +65,7 @@
 <p>我们知道，Redis是一个键值对数据库，对于每一个redis数据库，redis使用一个redisDb的结构体来保存，它的结构如下：</p>
 <pre class="language-c"><code class="language-c">    <span class="token keyword">typedef</span> <span class="token keyword">struct</span> <span class="token class-name">redisDb</span> <span class="token punctuation">{</span><br>            dict <span class="token operator">*</span>dict<span class="token punctuation">;</span>                 <span class="token comment">/* 数据库的键空间，保存数据库中的所有键值对 */</span><br>            dict <span class="token operator">*</span>expires<span class="token punctuation">;</span>              <span class="token comment">/* 保存所有过期的键 */</span><br>            dict <span class="token operator">*</span>blocking_keys<span class="token punctuation">;</span>        <span class="token comment">/* Keys with clients waiting for data (BLPOP)*/</span><br>            dict <span class="token operator">*</span>ready_keys<span class="token punctuation">;</span>           <span class="token comment">/* Blocked keys that received a PUSH */</span><br>            dict <span class="token operator">*</span>watched_keys<span class="token punctuation">;</span>         <span class="token comment">/* WATCHED keys for MULTI/EXEC CAS */</span><br>            <span class="token keyword">int</span> id<span class="token punctuation">;</span>                     <span class="token comment">/* 数据库ID字段，代表不同的数据库 */</span><br>            <span class="token keyword">long</span> <span class="token keyword">long</span> avg_ttl<span class="token punctuation">;</span>          <span class="token comment">/* Average TTL, just for stats */</span><br>    <span class="token punctuation">}</span> redisDb<span class="token punctuation">;</span></code></pre>
 <p>从结构定义中我们可以发现，对于每一个Redis数据库，都会使用一个字典的数据结构来保存每一个键值对，dict的结构图如下：</p>
-<p><img src="https://www.hoohack.me/assets/images/2019/06/redis_dict_struct.png" alt="dict struct"></p>
+<p><img src="/assets/images/2019/06/redis_dict_struct.png" alt="dict struct"></p>
 <p>以上就是过期策略实现时用到比较核心的数据结构。程序=数据结构+算法，介绍完数据结构以后，接下来继续看看处理的算法是怎样的。</p>
 <h4 id="expires%E5%B1%9E%E6%80%A7" tabindex="-1">expires属性</h4>
 <p>redisDb定义的第二个属性是expires，它的类型也是字典，Redis会把所有过期的键值对加入到expires，之后再通过定期删除来清理expires里面的值。加入expires的场景有：</p>
@@ -76,7 +77,7 @@
 <p>从Redis持久化文件中恢复文件或者修改key，如果数据中的key已经设置了过期时间，就将这个key加入到expires字典中</p>
 <p>以上这些操作都会将过期的key保存到expires。redis会定期从expires字典中清理过期的key。</p>
 <h4 id="redis%E6%B8%85%E7%90%86%E8%BF%87%E6%9C%9Fkey%E7%9A%84%E6%97%B6%E6%9C%BA" tabindex="-1">Redis清理过期key的时机</h4>
-<p>1、Redis在启动的时候，会注册两种事件，一种是时间事件，另一种是文件事件。（可参考<a href="https://www.hoohack.me/blog/2018/2018-05-26-read-redis-src-how-server-start">启动Redis的时候，Redis做了什么</a>）时间事件主要是Redis处理后台操作的一类事件，比如客户端超时、删除过期key；文件事件是处理请求。</p>
+<p>1、Redis在启动的时候，会注册两种事件，一种是时间事件，另一种是文件事件。（可参考<a href="/blog/2018/2018-05-26-read-redis-src-how-server-start/">启动Redis的时候，Redis做了什么</a>）时间事件主要是Redis处理后台操作的一类事件，比如客户端超时、删除过期key；文件事件是处理请求。</p>
 <p>在时间事件中，redis注册的回调函数是serverCron，在定时任务回调函数中，通过调用databasesCron清理部分过期key。（这是定期删除的实现。）</p>
 <pre class="language-c"><code class="language-c">    <span class="token keyword">int</span> <span class="token function">serverCron</span><span class="token punctuation">(</span><span class="token keyword">struct</span> <span class="token class-name">aeEventLoop</span> <span class="token operator">*</span>eventLoop<span class="token punctuation">,</span> <span class="token keyword">long</span> <span class="token keyword">long</span> id<span class="token punctuation">,</span> <span class="token keyword">void</span> <span class="token operator">*</span>clientData<span class="token punctuation">)</span><br>    <span class="token punctuation">{</span><br>        …<br>        <span class="token comment">/* Handle background operations on Redis databases. */</span><br>        <span class="token function">databasesCron</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span><br>        <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><br>    <span class="token punctuation">}</span></code></pre>
 <p>2、每次访问key的时候，都会调用expireIfNeeded函数判断key是否过期，如果是，清理key。（这是惰性删除的实现。）</p>
@@ -136,14 +137,14 @@
 <p>因此，在遇到这种情况，首先看set的时候是否加了过期时间，且过期时间是否合理，如果过期时间较短，那么应该检查一下设计是否合理。</p>
 <p>如果过期时间没问题，那就需要查看Redis的内存使用率，查看Redis的配置文件或者在Redis中使用info命令查看Redis的状态，maxmemory属性查看最大内存值。如果是0，则没有限制，此时是通过total_system_memory限制，对比used_memory与Redis最大内存，查看内存使用率。</p>
 <p>如果当前的内存使用率较大，那么就需要查看是否有配置最大内存，如果有且内存超了，那么就可以初步判定是内存回收机制导致key设置不成功，还需要查看内存淘汰算法是否noeviction或者allkeys-random，如果是，则可以确认是redis的内存回收机制导致。如果内存没有超，或者内存淘汰算法不是上面的两者，则还需要看看key是否已经过期，通过ttl查看key的存活时间。如果运行了程序，set没有报错，则ttl应该马上更新，否则说明set失败，如果set失败了那么就应该查看操作的程序代码是否正确了。</p>
-<p><img src="https://www.hoohack.me/assets/images/2019/06/trouble_process.png" alt="trouble_process"></p>
+<p><img src="/assets/images/2019/06/trouble_process.png" alt="trouble_process"></p>
 <h2 id="%E6%80%BB%E7%BB%93" tabindex="-1">总结</h2>
 <p>Redis对于内存的回收有两种方式，一种是过期key的回收，另一种是超过redis的最大内存后的内存释放。</p>
 <p>对于第一种情况，Redis会在：</p>
 <p>1、每一次访问的时候判断key的过期时间是否到达，如果到达，就删除key</p>
 <p>2、redis启动时会创建一个定时事件，会定期清理部分过期的key，默认是每秒执行十次检查，每次过期key清理的时间不超过CPU时间的25%，即若hz=1，则一次清理时间最大为250ms，若hz=10，则一次清理时间最大为25ms。</p>
 <p>对于第二种情况，redis会在每次处理redis命令的时候判断当前redis是否达到了内存的最大限制，如果达到限制，则使用对应的算法去处理需要删除的key。</p>
-<p><img src="https://www.hoohack.me/assets/images/2019/06/understanding-redis-recall.png" alt="理解Redis内存回收机制"></p>
+<p><img src="/assets/images/2019/06/understanding-redis-recall.png" alt="理解Redis内存回收机制"></p>
 <p>看完这篇文章后，你能回答文章开头的面试题了吗？</p>
 <h2 id="%E6%80%9D%E8%80%83" tabindex="-1">思考</h2>
 <p>留下一道思考题，我们知道，Redis是单线程的，单线程的redis还包含了这么多的任务每一次处理命令的线程都包含：处理命令、清理过期key、处理内存回收这些任务，为什么还能这么快？里面做了什么优化？后续再探索这个问题，敬请关注。</p>
@@ -152,26 +153,13 @@
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

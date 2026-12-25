@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="[总结]MIT-6.824分布式课程-Mapduce实验" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2020/2020-04-16-summary-about-mapduce-lab/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2020/2020-04-16-summary-about-mapduce-lab/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2020/2020-04-16-summary-about-mapduce-lab/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>[总结]MIT-6.824分布式课程-Mapduce实验 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -48,9 +49,9 @@
 </li>
 </ul>
 <p>整个处理过程的抽象过程如下：</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/04/MapReduce_Abstract.png" alt=""></p>
+<p><img src="/assets/images/2020/04/MapReduce_Abstract.png" alt=""></p>
 <p>在分布式系统中，除了程序以外还有很多需要考虑的问题，比如并发、容错处理等等，对于分布式的MapReduce，执行概览看下面这幅经典的流程图：</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/04/MapReduce_Overview.jpg" alt=""></p>
+<p><img src="/assets/images/2020/04/MapReduce_Overview.jpg" alt=""></p>
 <p>从图里可以看到，Map和Reduce程序分布在多台机器，取出分片数据来处理，数据可以被多台机器并行地处理，而如何分发数据及程序的管理由Worker和Master组成。执行的流程大致如下：</p>
 <ul>
 <li>
@@ -108,7 +109,7 @@
 </code></pre>
 <h3 id="%E5%AE%9E%E7%8E%B0%E6%B5%81%E7%A8%8B%E5%9B%BE" tabindex="-1">实现流程图</h3>
 <p>根据对论文以及实验题目的理解后，设计Master和Task两个结构体，要实现的功能如下图：</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/04/MapReduce_Procedure.png" alt=""></p>
+<p><img src="/assets/images/2020/04/MapReduce_Procedure.png" alt=""></p>
 <p>1、启动Master后，Master状态为INIT，并根据启动参数初始化map任务</p>
 <p>2、启动Worker，请求Master分配一个任务，然后处理任务(map/reduce)</p>
 <p>3、处理完成后通知Master更新任务状态为完成；每次有任务完成时，检查Map/Reduce任务是否全部完成，根据完成进度更新Master状态</p>
@@ -118,7 +119,7 @@
 <p>关于处理worker崩溃，实验提示里提到，Master不能明显区分出Worker是处理超时还是崩溃了，所以需要设计一个超时时间(如10秒)，如果任务超时了，就认为任务未完成，下一次再重新分配。实现是在Master分配一个任务时，初始化一个开始时间，Master分配任务时，检查进行中任务，如果任务还未完成且超时了，就重新分配该任务给Worker。</p>
 </blockquote>
 <h3 id="all-pass" tabindex="-1">ALL PASS</h3>
-<p><img src="https://www.hoohack.me/assets/images/2020/04/MapReduce_AllPass.jpg" alt=""></p>
+<p><img src="/assets/images/2020/04/MapReduce_AllPass.jpg" alt=""></p>
 <p>所有测试用例都通过的那一刻，内心有一份小小的激动，仿佛上大学时通过了一道实验题那种感觉。</p>
 <h2 id="q%26a" tabindex="-1">Q&amp;A</h2>
 <p>分享几点学习中遇到的问题：</p>
@@ -141,26 +142,13 @@
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

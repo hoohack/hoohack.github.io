@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="父DIV浮动后无法撑开子DIV的解决方案" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2015/2015-01-19-parentdiv-cannot-brace-subdiv/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2015/2015-01-19-parentdiv-cannot-brace-subdiv/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2015/2015-01-19-parentdiv-cannot-brace-subdiv/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>父DIV浮动后无法撑开子DIV的解决方案 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -33,7 +34,7 @@
 DIV1
 &lt;/div&gt;</p>
 <p>很多时候我们期望实现下图的效果：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/parentDIV-subDIV_actural.png" alt="期望效果"></p>
+<p><small>原图暂缺（期望效果）</small></p>
 <p>于是添加如下样式:</p>
 <p>#parent {
 background-color: #0086B3;
@@ -47,7 +48,7 @@ width: 80%;
 height: auto;
 }</p>
 <p>但是却得到下图所示的效果：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/parentDIV-subDIV.png" alt="父DIV无法撑开子DIV示例"></p>
+<p><small>原图暂缺（父DIV无法撑开子DIV示例）</small></p>
 <p>如图所示，DIV1里面嵌有DIV2，DIV2被设置浮动了，而此时DIV1无法被完全撑开，即DIV2相当于浮动在页面上，与DIV1不再同一个层面上，导致DIV2无法把DIV1撑开。</p>
 <h2 id="%E5%8E%9F%E5%9B%A0" tabindex="-1">原因</h2>
 <p>由于DIV2浮动，它不再属于标准流，DIV1自己组成了标准流，而浮动是漂浮在标准流之上的，因此DIV2就挡住了DIV1。</p>
@@ -62,26 +63,13 @@ height: auto;
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

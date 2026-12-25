@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="自上而下，逐步揭开PHP解析大整数的面纱" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2017/2017-09-14-learning-php-big-number-detail/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2017/2017-09-14-learning-php-big-number-detail/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2017/2017-09-14-learning-php-big-number-detail/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>自上而下，逐步揭开PHP解析大整数的面纱 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -65,54 +66,54 @@ var_dump($var);</p>
 <h2 id="%E8%BF%BD%E6%9F%A5%E8%BF%87%E7%A8%8B" tabindex="-1">追查过程</h2>
 <p>1、查看opcode</p>
 <p>通过vld查看PHP执行代码的opcode，可以看到，赋值的是一个ASSIGN的opcode操作
-<img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-1.png" alt="php整数01"></p>
+<img src="/assets/images/2017/09/php-big-int-1.png" alt="php整数01"></p>
 <p>接下来就想看看ASSIGN是在哪里执行的。</p>
 <p>2、gdb调试</p>
 <p>2-1、用list查看有什么地方可以进行断点</p>
-<p>​<img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-2.png" alt="php整数02"></p>
+<p>​<img src="/assets/images/2017/09/php-big-int-2.png" alt="php整数02"></p>
 <p>2-2、暂时没有头绪，在1186断点试试</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-3.png" alt="php整数03"></p>
+<p><img src="/assets/images/2017/09/php-big-int-3.png" alt="php整数03"></p>
 <p>结果程序走到sapi/cli/php_cli.c文件的1200行了，按n不断下一步执行，一直到这里就走到了程序输出结果了：
-<img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-4.png" alt="php整数04"></p>
+<img src="/assets/images/2017/09/php-big-int-4.png" alt="php整数04"></p>
 <p>2-4、于是可以猜测，ASSIGN操作是在do_cli函数里面进行的，因此对do_cli函数做断点：break do_cli。</p>
 <p>输入n，不断回车，在sapi/cli/php_cli.c文件的993行之后就走到程序输出结果了：
-<img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-5.png" alt="php整数05"></p>
+<img src="/assets/images/2017/09/php-big-int-5.png" alt="php整数05"></p>
 <p>2-5、再对php_execute_script函数做断点：break php_execute_script
 不断逐步执行，发现在main/main.c文件的2537行就走到程序输出结果了：</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-6.png" alt="php整数06"></p>
+<p><img src="/assets/images/2017/09/php-big-int-6.png" alt="php整数06"></p>
 <p>2-6、继续断点的步骤：break zend_execute_scripts
 重复之前的步骤，发现在zend/Zend.c文件的1476行走到了程序输出结果的步骤：</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-7.png" alt="php整数07"></p>
+<p><img src="/assets/images/2017/09/php-big-int-7.png" alt="php整数07"></p>
 <p>看到这里的时候，第1475行里有一个op_array，就猜测会不会是在op_array的时候就已经有值了，于是开始打印op_array的值：</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-8.png" alt="php整数08"></p>
+<p><img src="/assets/images/2017/09/php-big-int-8.png" alt="php整数08"></p>
 <p>打印之后并没有看到有用的信息，但是其实这里包含有很大的信息量，比如opcode的handler: <strong>ZEND_ASSIGN_SPEC_CV_RETVAL_CV_CONST_RETVAL_UNUSED_HANDLER</strong>，但是当时没注意到，因为就想着看看op_array是怎么被赋值的，相关步骤做了什么，忽略了这个重要的信息，之后还是会回到这个handler。</p>
 <p>2-7、重新从2-5的断点开始，让程序逐步执行，看到op_array的赋值如下：</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-9.png" alt="php整数09"></p>
+<p><img src="/assets/images/2017/09/php-big-int-9.png" alt="php整数09"></p>
 <p>将zend_compile_file函数运行的结果赋值给op_array了，于是break zend_compile_file，被告知zend_compile_file未定义，通过源码工具追踪到zend_compile_file指向的是compile_file，于是break zend_compile</p>
 <p>发现是在Zend/zend_language_scanner.l 文件断点了，逐步执行，看到这行pass_two(op_array)，猜测可能会在这里就有值，所以打印看看：</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-10.png" alt="php整数10"></p>
+<p><img src="/assets/images/2017/09/php-big-int-10.png" alt="php整数10"></p>
 <p>结果发现还是跟之前的一样，但是此时看到有一个opcodes的值，打印看看</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-11.png" alt="php整数11"></p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-12.png" alt="php整数12"></p>
+<p><img src="/assets/images/2017/09/php-big-int-11.png" alt="php整数11"></p>
+<p><img src="/assets/images/2017/09/php-big-int-12.png" alt="php整数12"></p>
 <p>看到opcode = 38，网上查到38代表赋值</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-13.png" alt="php整数13"></p>
+<p><img src="/assets/images/2017/09/php-big-int-13.png" alt="php整数13"></p>
 <p>2-8、于是可以知道，在这一步之前就已得到了ASSIGN的opcode，因此，不断的往前找，从op_array开始初始化时就开始，逐步打印op_array-&gt;opcodes的值，一直都是null：</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-14.png" alt="php整数14"></p>
+<p><img src="/assets/images/2017/09/php-big-int-14.png" alt="php整数14"></p>
 <p>直到执行了CG(zend_lineno) = last_lineno;才得到opcode = 38 的值：</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-15.png" alt="php整数15"></p>
+<p><img src="/assets/images/2017/09/php-big-int-15.png" alt="php整数15"></p>
 <p>因为这一句：CG(zend_lineno) = last_lineno;是一个宏，所以也没头绪，接近放弃状态。。。</p>
 <p>于是先去了解opcode的数据结构，在<a href="http://www.php-internals.com/book/">深入理解PHP内核</a>书里找到opcode处理函数查找这一章，给了我一些继续下去的思路。</p>
 <p>引用里面的内容：</p>
 <p>在PHP内部有一个函数用来快速的返回特定opcode对应的opcode处理函数指针：zend_vm_get_opcode_handler()函数：</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-16.png" alt="php整数16"></p>
+<p><img src="/assets/images/2017/09/php-big-int-16.png" alt="php整数16"></p>
 <p>知道其实opcode处理函数的命名是有以下规律的</p>
 <p>ZEND_[opcode]<em>SPEC</em>(变量类型1)_(变量类型2)_HANDLER</p>
 <p>根据之前调试打印出来的内容，在2-6的时候就看到了一个handler的值：</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-17.png" alt="php整数17"></p>
+<p><img src="/assets/images/2017/09/php-big-int-17.png" alt="php整数17"></p>
 <p>是
 <strong>ZEND_ASSIGN_SPEC_CV_CONST_RETVAL_UNUSED_HANDLER</strong>，</p>
 <p>找出函数的定义如下：</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-18.png" alt="php整数18"></p>
+<p><img src="/assets/images/2017/09/php-big-int-18.png" alt="php整数18"></p>
 <p>可以看到，opcode操作的时候，值是从EX_CONSTANT获取的，根据定义展开这个宏，那就是</p>
 <p>opline-&gt;op2-&gt;execute_data-&gt;literals</p>
 <p>这里可以得到两个信息：</p>
@@ -123,10 +124,10 @@ var_dump($var);</p>
 </ul>
 </blockquote>
 <p>打印结果如下：</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-19.png" alt="php整数19"></p>
+<p><img src="/assets/images/2017/09/php-big-int-19.png" alt="php整数19"></p>
 <p>猜想验证正确，但是没有看到真正做转换的地方，还是不死心，继续找PHP的Zend底层做编译的逻辑代码。</p>
 <p>参考开源的<a href="https://github.com/pangudashu/php7-internal">GitHub项目</a>，PHP编译阶段如下图：</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-20.png" alt="php整数20"></p>
+<p><img src="/assets/images/2017/09/php-big-int-20.png" alt="php整数20"></p>
 <p>猜测最有可能的是在zendparse、zend_compile_top_stmt这两个阶段完成转换，因为这个两个阶段做的事情就是将PHP代码转换成opcode数组。</p>
 <p>上网搜索了PHP语法分析相关的文章，有一篇里面讲到了解析整数的过程，因此找到了PHP真正将大整数做转换的地方：</p>
 <p>&lt;ST_IN_SCRIPTING&gt;{LNUM} {
@@ -174,7 +175,7 @@ RETURN_TOKEN(T_LNUMBER);
 <p>可以看到，zend引擎在对PHP代码在对纯数字的表达式做词法分析的时候，先判断数字是否有可能会溢出，如果有可能溢出，先尝试将其用LONG类型保存，如果溢出，先用zend_strtod将其转换为double类型，然后用double类型的zval结构体保存之。</p>
 <h2 id="number_format%E5%A4%B1%E8%B4%A5%E7%9A%84%E5%8E%9F%E5%9B%A0" tabindex="-1">number_format失败的原因</h2>
 <p>通过gdb调试，追查到number_format函数，在PHP底层最终会调用php_conv_fp函数对数字进行转换：</p>
-<p><img src="https://www.hoohack.me/assets/images/2017/09/php-big-int-21.png" alt="php整数21"></p>
+<p><img src="/assets/images/2017/09/php-big-int-21.png" alt="php整数21"></p>
 <p>函数原型如下：</p>
 <p>PHPAPI char * php_conv_fp(register char format, register double num, boolean_e add_dp, int precision, char dec_point, bool_int * is_negative, char *buf, size_t *len);</p>
 <p>这里接收的参数num是一个double类型，因此，如果传入的是字符串类型数字的话，number_format函数也会将其转成double类型传入到php_conf_fp函数里。而这个double类型的num最终之所以输出为17978812896666957824，是因为进行科学计数法之后的精度丢失了，重新转成double时就恢复不了原来的值。在C语言下验证：</p>
@@ -200,26 +201,13 @@ printf(&quot;%f\n&quot;, local_dval);</p>
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

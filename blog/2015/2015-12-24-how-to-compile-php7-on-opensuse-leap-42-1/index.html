@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="如何在openSUSE42.1下编译安装PHP7" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2015/2015-12-24-how-to-compile-php7-on-opensuse-leap-42-1/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2015/2015-12-24-how-to-compile-php7-on-opensuse-leap-42-1/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2015/2015-12-24-how-to-compile-php7-on-opensuse-leap-42-1/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>如何在openSUSE42.1下编译安装PHP7 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -89,7 +90,7 @@ prefix PHP7安装的根目录
 with-config-file-path PHP7的配置文件目录</p>
 </blockquote>
 <p>执行完上面的配置命令后的结果如下图所示：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/php7-configure-result.png" alt="安装PHPconfigure结果"></p>
+<p><small>原图暂缺（安装PHPconfigure结果）</small></p>
 <p>执行上面命令的过程中会遇到一些依赖缺少的提示，下面列出我遇到的依赖问题：</p>
 <p>错误：</p>
 <blockquote>
@@ -148,7 +149,7 @@ configure: error: Can not find recode.h anywhere under /usr /usr/local /usr /opt
 </blockquote>
 <h2 id="%E6%9F%A5%E7%9C%8B%E5%AE%89%E8%A3%85%E6%88%90%E5%8A%9F%E5%90%8E%E7%9A%84php7%E7%9B%AE%E5%BD%95" tabindex="-1">查看安装成功后的PHP7目录</h2>
 <p>编译安装成功后，查看PHP7的安装目录<code>ls /usr/local/php7</code>：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/php-installed-dir.png" alt="PHP7安装目录"></p>
+<p><small>原图暂缺（PHP7安装目录）</small></p>
 <h2 id="%E8%AE%BE%E7%BD%AEphp7%E7%9A%84%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6" tabindex="-1">设置PHP7的配置文件</h2>
 <p>cp /usr/local/src/php7/php.ini-production /usr/local/php7/etc/php.ini
 cp /usr/local/src/php7/sapi/fpm/init.d.php-fpm /etc/init.d/php-fpm
@@ -171,31 +172,18 @@ chkconfig php-fpm on</p>
 <blockquote>
 <p>通过<code>ps aux | grep 'php'</code>查看PHP是否启动成功</p>
 </blockquote>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/php-run.png" alt="PHP启动"></p>
+<p><small>原图暂缺（PHP启动）</small></p>
 <p>至此，PHP7就安装成功了，你也开始使用PHP7吧！</p>
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="【译】理解数组在PHP内部的实现（给PHP开发者的PHP源码-第四部分）" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2016/2016-02-15-understanding-phps-internal-array-implementation-ch/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2016/2016-02-15-understanding-phps-internal-array-implementation-ch/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2016/2016-02-15-understanding-phps-internal-array-implementation-ch/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>【译】理解数组在PHP内部的实现（给PHP开发者的PHP源码-第四部分） | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -29,9 +30,9 @@
       <p>原文：<a href="https://nikic.github.io/2012/03/28/Understanding-PHPs-internal-array-implementation.html">https://nikic.github.io/2012/03/28/Understanding-PHPs-internal-array-implementation.html</a></p>
 <p>欢迎来到&quot;给PHP开发者的PHP源码&quot;系列的第四部分，这一部分我们会谈论PHP数组在内部是如何表示和在代码库里使用的。</p>
 <p>为了防止你错过了之前的文章，以下是链接：</p>
-<p>第一部分：<a href="https://www.hoohack.me/2016/02/04/phps-source-code-for-php-developers-ch">给PHP开发者的PHP源码-源码结构</a></p>
-<p>第二部分：<a href="https://www.hoohack.me/2016/02/10/understanding-phps-internal-function-definitions-ch">理解PHP内部函数的定义</a></p>
-<p>第三部分：<a href="https://www.hoohack.me/2016/02/12/phps-source-code-for-php-developers-part3-variables-ch">PHP的变量实现</a></p>
+<p>第一部分：<a href="/blog/2016/2016-02-04-phps-source-code-for-php-developers-ch/">给PHP开发者的PHP源码-源码结构</a></p>
+<p>第二部分：<a href="/blog/2016/2016-02-10-understanding-phps-internal-function-definitions-ch/">理解PHP内部函数的定义</a></p>
+<p>第三部分：<a href="/blog/2016/2016-02-12-phps-source-code-for-php-developers-part3-variables-ch/">PHP的变量实现</a></p>
 <h2 id="%E6%89%80%E6%9C%89%E7%9A%84%E4%B8%9C%E8%A5%BF%E9%83%BD%E6%98%AF%E5%93%88%E5%B8%8C%E8%A1%A8" tabindex="-1">所有的东西都是哈希表</h2>
 <p>基本上，PHP里面的所有东西都是哈希表。不仅仅是在下面的PHP数组实现中，它们还用来存储对象属性，方法，函数，变量还有几乎所有东西。</p>
 <p>因为哈希表对PHP来说太基础了，因此非常值得深入研究它是如何工作的。</p>
@@ -168,26 +169,13 @@ var_dump($arr[&quot;123&quot;]); // Undefined offset: 123</p>
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

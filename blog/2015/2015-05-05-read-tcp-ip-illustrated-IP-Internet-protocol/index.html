@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="TCP/IP详解读书笔记--IP：网际协议" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2015/2015-05-05-read-tcp-ip-illustrated-IP-Internet-protocol/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2015/2015-05-05-read-tcp-ip-illustrated-IP-Internet-protocol/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2015/2015-05-05-read-tcp-ip-illustrated-IP-Internet-protocol/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>TCP/IP详解读书笔记--IP：网际协议 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -31,14 +32,14 @@
 <p>*无连接(connectionless)*这个术语的意思是IP并不维护任何关于后续数据报的状态信息。每个数据报的处理是相互独立的。这也说明，IP数据报可以不按发送顺序接收。如果一信源向相同的信宿发送两个连续的数据报(先是A，然后是B)，每个数据报都是独立地进行路由选择，可以选择不同的路线，因此B可能在A到达之前先到达。</p>
 <p>##IP首部
 IP数据报的格式如图3-1所示。普通的IP首部长为20个字节，除非含有选项字段。</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/tcp-ip-illustrate-3-1.png" alt="IP数据报"></p>
+<p><small>原图暂缺（IP数据报）</small></p>
 <p>分析首部，最高位在左边，记为0bit；最低位在右边，记为31bit。</p>
 <p>4个字节的32 bit 值以下面的次序传输：首先是 0～7 bit ，其次8～ 15 bit，然后1 6 ～23 bit，最后是24~31 bit。这种传输次序称作big endian字节序。由于TCP/IP首部中所有的二进制整数在网络中传输时都要求以这种次序，因此它又称作网络字节序。以其他形式存储二进制整数的机器，如 little endian格式，则必须在传输数据之前把首部转换成网络字节序。</p>
 <p>目前的协议版本号是4，因此IP有时也称作IPv4。</p>
 <p>首部长度指的是首部占32bit字的数目，包括任何选项。由于它是一个4比特字段，因此首部最长为60个字节。(1byte = 8bits；4比特字段，大小为2^4-1 = 15；字节数目为15*32/8 = 40)</p>
 <p>服务类型(TOS)字段包括一个3 bit的优先权子字段(现在已被忽略)，4 bit的TOS子字段和1 bit未用位但必须置0。4 bit的TOS分别代表：最小时延、最大吞吐量、最高可靠性和最小费用。4 bit中只能置其中 1bit。如果所有4 bit均为0，那么就意味着是一般服务。</p>
 <p>图3 - 2列出了对不同应用建议的TOS值。在最后一列中给出的是十六进制值，因为这就是在后面将要看到的tcpdump命令输出。</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/tcp-ip-illustrated-3-2.png" alt="TOS值"></p>
+<p><small>原图暂缺（TOS值）</small></p>
 <p>Telnet和Rlogin这两个交互应用要求最小的传输时延，因为人们主要用它们来传输少量的交互数据。另一方面，FTP文件传输则要求有最大的吞吐量。最高可靠性被指明给网络管理(SNMP)和路由选择协议。用户网络新闻(Usenet news, NNTP)是唯一要求最小费用的应用。</p>
 <blockquote>
 <p>注：现在大多数的TCP/IP实现都不支持TOS特性</p>
@@ -93,7 +94,7 @@ IP数据报的格式如图3-1所示。普通的IP首部长为20个字节，除�
 现在所有的主机都要求支持子网编址。不是把IP地址看成由单纯的一个网络号和一个主机号组成，而是把主机号再分成一个子网号和一个主机号。</p>
 <p>这样做的原因是因为A类和B类地址为主机号分配了太多的空间，可分别容纳的主机数为2^24-2和2^16-2。由于全0或全1的主机号都是无效的，因此我们把总数减去2。</p>
 <p>在InterNIC获得某类I P网络号后，就由当地的系统管理员来进行分配，由他（或她）来决定是否建立子网，以及分配多少比特给子网号和主机号。例如，这里有一个B类网络地址(140.252)，在剩下的16bit中，8bit用于子网号，8bit用于主机号，格式如图3-5所示。这样就允许有254个子网，每个子网可以有254台主机。</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/tcp-ip-illustrated-3-5.png" alt="子网编址"></p>
+<p><small>原图暂缺（子网编址）</small></p>
 <blockquote>
 <p>子网对于子网内部的路由器是不透明的。</p>
 </blockquote>
@@ -101,7 +102,7 @@ IP数据报的格式如图3-1所示。普通的IP首部长为20个字节，除�
 除了IP地址以外，主机还需要知道有多少比特用于子网号及多少比特用于主机号。这是在引导过程中通过子网掩码来确定的。</p>
 <p>这个掩码是一个32bit的值，其中值为1的比特留给网络号和子网号，为0的比特留给主机号。</p>
 <p>图3-7是一个B类地址的两种不同的子网掩码格式。
-<img src="http://7u2eqw.com1.z0.glb.clouddn.com/tcp-ip-illustrated-3-7.png" alt="B类地址掩码"></p>
+<small>原图暂缺（B类地址掩码）</small></p>
 <p>如图所示，子网号和主机号都是8bit宽。</p>
 <p>第二个例子是一个B类地址划分成10bit的子网号和6 bit的主机号。</p>
 <p>如果知道本机的IP地址，那么就知道它是否为A类、B类或C类地址从IP地址的高位可以得知)，也就知道网络号和子网号之间的分界线。而根据子网掩码就可知道子网号与主机号之间的分界线。</p>
@@ -114,11 +115,11 @@ IP数据报的格式如图3-1所示。普通的IP首部长为20个字节，除�
 <li>如果目的IP地址是192.43.235.6(一个C类地址)，那么网络号是不同的，因而进一步的比较就不用再进行了。</li>
 </ul>
 </blockquote>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/tcp-ip-illustrated-3-8.png" alt="两个IP地址比较"></p>
+<p><small>原图暂缺（两个IP地址比较）</small></p>
 <p>给定两个IP地址和子网掩码后， IP路由选择功能一直进行这样的比较。</p>
 <p>##特殊情况的 IP地址
 7个特殊的IP地址，如图3-9所示。
-<img src="http://7u2eqw.com1.z0.glb.clouddn.com/tcp-ip-illustrated-3-9.png" alt="特殊的IP地址"></p>
+<small>原图暂缺（特殊的IP地址）</small></p>
 <p>在这个图中，0表示所有的比特位全为0；-1表示所有的比特位全为1；netid、subnetid和hostid分别表示不为全0或全1的对应字段。子网号栏为空表示该地址没有进行子网划分。</p>
 <p>这个表分成三个部分。表的头两项是特殊的源地址，中间项是特殊的环回地址，最后四项是广播地址。</p>
 <p>##题目</p>
@@ -137,26 +138,13 @@ IP数据报的格式如图3-1所示。普通的IP首部长为20个字节，除�
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="[PHP源码阅读笔记]strlen函数" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2016/2016-02-22-phps-source-analytics-strlen/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2016/2016-02-22-phps-source-analytics-strlen/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2016/2016-02-22-phps-source-analytics-strlen/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>[PHP源码阅读笔记]strlen函数 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -29,7 +30,7 @@
       <p>我在github有对PHP源码更详细的注解。感兴趣的可以围观一下，给个star。<a href="https://github.com/read-php-src/read-php-src">PHP5.4源码注解</a>。可以通过<a href="https://github.com/read-php-src/read-php-src/commits/master">commit记录</a>查看已添加的注解。</p>
 <p>strlen函数说明。</p>
 <p>int strlen ( string $string )</p>
-<p>在<a href="https://www.hoohack.me/2016/02/10/understanding-phps-internal-function-definitions-ch">这篇文章</a>，我们可以知道<code>strlen</code>函数是通过Zend Engine定义的。函数的定义可以在<a href="http://lxr.php.net/xref/PHP_5_4/Zend/zend_builtin_functions.c#478">这里</a>查看。</p>
+<p>在<a href="/blog/2016/2016-02-10-understanding-phps-internal-function-definitions-ch/">这篇文章</a>，我们可以知道<code>strlen</code>函数是通过Zend Engine定义的。函数的定义可以在<a href="http://lxr.php.net/xref/PHP_5_4/Zend/zend_builtin_functions.c#478">这里</a>查看。</p>
 <p>在这里也给出函数的源码：</p>
 <p>ZEND_FUNCTION(strlen)
 {
@@ -40,7 +41,7 @@ return;
 }</p>
 <p>RETVAL_LONG(s1_len);
 }</p>
-<p>该文章讲到，该函数很简单，并不需要进一步的解释。而<a href="https://www.hoohack.me/2016/02/12/phps-source-code-for-php-developers-part3-variables-ch">这篇文章</a>也有对<code>zend_parse_parameters</code>函数做介绍。笔者较笨，于是便想理解<code>zend_parse_parameters</code>函数是怎么返回变量长度的。</p>
+<p>该文章讲到，该函数很简单，并不需要进一步的解释。而<a href="/blog/2016/2016-02-12-phps-source-code-for-php-developers-part3-variables-ch/">这篇文章</a>也有对<code>zend_parse_parameters</code>函数做介绍。笔者较笨，于是便想理解<code>zend_parse_parameters</code>函数是怎么返回变量长度的。</p>
 <p>在<code>zend_parse_arg_impl</code>函数，就是解析参数的地方，我们继续看<code>case 's'</code>的分支。这个分支是对字符串变量的解析。</p>
 <p><code>int *pl = va_arg(*va, int *);</code>是字符串长度变量的定义。</p>
 <p>继续往下看，可以看到对<code>pl</code>变量的赋值语句：<code>*pl = Z_STRLEN_PP(arg);</code>。</p>
@@ -51,26 +52,13 @@ return;
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

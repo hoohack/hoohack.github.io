@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="Redis初体验--在Window安装Redis和配置PHPRedis扩展" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2015/2015-03-19-redis-first-experience/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2015/2015-03-19-redis-first-experience/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2015/2015-03-19-redis-first-experience/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>Redis初体验--在Window安装Redis和配置PHPRedis扩展 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -64,12 +65,12 @@ Redis是完全开源免费的，遵守BSD协议，先进的key-value持久化产
 <p>下载后解压，可根据相应的版本解压相应的压缩文件到bin目录下</p>
 <p>###测试Redis运行</p>
 <p>打开控制台，进入bin目录，运行<code>redis-server.exe redis-windows.conf</code></p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/redis_run.png" alt="redis-server运行"></p>
+<p><small>原图暂缺（redis-server运行）</small></p>
 <p>###开启Redis Client测试</p>
 <p>打开一个新的控制台，进入bin目录，运行<code>redis-cli.exe</code></p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/redis_client_run.png" alt="redis-cli运行"></p>
+<p><small>原图暂缺（redis-cli运行）</small></p>
 <p>###运行示例</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/redis_test.jpg" alt="redis-test"></p>
+<p><small>原图暂缺（redis-test）</small></p>
 <p>##配置PHP-Redis的扩展</p>
 <p>###下载dll文件
 本人用的是php5.5.12，网上很多教程中的下载链接都不适合。于是又要另辟蹊径，下面给出链接，根据对应的php版本以及对应的电脑配置下载就行</p>
@@ -90,8 +91,8 @@ Redis是完全开源免费的，遵守BSD协议，先进的key-value持久化产
 <p>php_igbinary-5.5-vc11-nts-x64-c35d48.zip <a href="http://d-h.st/c1a">http://d-h.st/c1a</a></p>
 </blockquote>
 <p>看下自己的phpinfo的信息</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/phpversion.png" alt="php-version"></p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/zendversion.png" alt="zend-version"></p>
+<p><small>原图暂缺（php-version）</small></p>
+<p><small>原图暂缺（zend-version）</small></p>
 <p>就选择ts-X64的包来下载</p>
 <p>###添加extension扩展(注意顺序)</p>
 <p>将下载解压后的php_igbinary.dll和php_redis.dll放入php的ext目录下</p>
@@ -99,7 +100,7 @@ Redis是完全开源免费的，遵守BSD协议，先进的key-value持久化产
 <p><code>extension=php_igbinary.dll</code></p>
 <p><code>extension=php_redis.dll</code></p>
 <p>添加完之后重启WEBServer，查看phpinfo看到有redis扩展的信息就说明可以了</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/php-redis-success.png" alt="php-redis-success"></p>
+<p><small>原图暂缺（php-redis-success）</small></p>
 <p>###PHP-Redis扩展测试</p>
 <p>PHP-Redis使用示例代码</p>
 <p>$redis = new Redis();
@@ -117,26 +118,13 @@ var_dump($redis-&gt;mget($array_get));</p>
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="【PDO扩展】lastInsertId函数返回0的原因" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2016/2016-01-19-the-reason-why-lastInsertId-return-0/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2016/2016-01-19-the-reason-why-lastInsertId-return-0/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2016/2016-01-19-the-reason-why-lastInsertId-return-0/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>【PDO扩展】lastInsertId函数返回0的原因 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -40,7 +41,7 @@
 <p>再来看看下面的几个例子。</p>
 <h2 id="%E6%B5%8B%E8%AF%95%E4%BE%8B%E5%AD%90" tabindex="-1">测试例子</h2>
 <h3 id="%E4%B8%BB%E9%94%AE%E6%98%AFid%E5%AD%97%E6%AE%B5%EF%BC%8C%E4%BD%BF%E7%94%A8%E8%87%AA%E5%A2%9E%E7%BA%A6%E6%9D%9F%E3%80%82" tabindex="-1">主键是ID字段，使用自增约束。</h3>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/%E6%B5%8B%E8%AF%95%E6%95%B0%E6%8D%AE%E5%BA%93%E8%A1%A8%E5%BB%BA%E8%A1%A8%E8%AF%AD%E5%8F%A51.png" alt="测试数据库表建表语句1"></p>
+<p><img src="/assets/images/2016/01/test-create-table-1.png" alt="测试数据库表建表语句1"></p>
 <p>&lt;?php
 $dsn = 'mysql:dbname=test;host=127.0.0.1';
 $user = 'root';
@@ -73,7 +74,7 @@ echo 'last id: ' . $last_id;</p>
 <p>last id: 11</p>
 </blockquote>
 <h3 id="%E4%B8%BB%E9%94%AE%E6%98%AFid%E5%AD%97%E6%AE%B5%EF%BC%8C%E4%B8%8D%E4%BD%BF%E7%94%A8%E8%87%AA%E5%A2%9E%E7%BA%A6%E6%9D%9F%E3%80%82" tabindex="-1">主键是ID字段，不使用自增约束。</h3>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/%E6%B5%8B%E8%AF%95%E6%95%B0%E6%8D%AE%E5%BA%93%E8%A1%A8%E5%BB%BA%E8%A1%A8%E8%AF%AD%E5%8F%A52.png" alt="测试数据库表建表语句2"></p>
+<p><img src="/assets/images/2016/01/test-create-table-2.png" alt="测试数据库表建表语句2"></p>
 <p>&lt;?php
 $dsn = 'mysql:dbname=test;host=127.0.0.1';
 $user = 'root';
@@ -106,7 +107,7 @@ echo 'last id: ' . $last_id;</p>
 <p>last id: 0</p>
 </blockquote>
 <h3 id="%E4%B8%BB%E9%94%AE%E4%B8%8D%E6%98%AFid%E5%AD%97%E6%AE%B5%EF%BC%8C%E4%B8%BB%E9%94%AE%E4%BD%BF%E7%94%A8%E8%87%AA%E5%A2%9E%E7%BA%A6%E6%9D%9F%E3%80%82" tabindex="-1">主键不是ID字段，主键使用自增约束。</h3>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/%E6%B5%8B%E8%AF%95%E6%95%B0%E6%8D%AE%E5%BA%93%E8%A1%A8%E5%BB%BA%E8%A1%A8%E8%AF%AD%E5%8F%A53.png" alt="测试数据库表建表语句3"></p>
+<p><img src="/assets/images/2016/01/test-create-table-3.png" alt="测试数据库表建表语句3"></p>
 <p>&lt;?php
 $dsn = 'mysql:dbname=test;host=127.0.0.1';
 $user = 'root';
@@ -139,7 +140,7 @@ echo 'last id: ' . $last_id;</p>
 <p>last id: 11</p>
 </blockquote>
 <h3 id="%E4%B8%BB%E9%94%AE%E4%B8%8D%E6%98%AFid%E5%AD%97%E6%AE%B5%EF%BC%8C%E4%B8%8D%E4%BD%BF%E7%94%A8%E8%87%AA%E5%A2%9E%E7%BA%A6%E6%9D%9F%E3%80%82" tabindex="-1">主键不是ID字段，不使用自增约束。</h3>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/%E6%B5%8B%E8%AF%95%E6%95%B0%E6%8D%AE%E5%BA%93%E8%A1%A8%E5%BB%BA%E8%A1%A8%E8%AF%AD%E5%8F%A54.png" alt="测试数据库表建表语句4"></p>
+<p><img src="/assets/images/2016/01/test-create-table-4.png" alt="测试数据库表建表语句4"></p>
 <p>&lt;?php
 $dsn = 'mysql:dbname=test;host=127.0.0.1';
 $user = 'root';
@@ -173,7 +174,7 @@ echo 'last id: ' . $last_id;</p>
 </blockquote>
 <h2 id="%E6%9F%A5%E7%9C%8Bphp%E6%BA%90%E7%A0%81" tabindex="-1">查看PHP源码</h2>
 <p>可以看到，有些例子返回0，有些例子返回最新的ID。那么lastInsertId什么情况下会返回0呢？在网上搜了很多资料，并没有发现想要的答案，翻开PHP源码，发现函数<code>last_insert_id</code>的实现源码是这样的：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/%E5%87%BD%E6%95%B0last_insert_id%E6%BA%90%E7%A0%81.jpg" alt="函数last_insert_id源码"></p>
+<p><img src="/assets/images/2016/01/last-insert-id-src.jpg" alt="函数last_insert_id源码"></p>
 <p>可以看到，函数返回的id的值是调用mysql api中的<code>mysql_insert_id</code>函数返回的值。</p>
 <h2 id="%E6%9F%A5%E7%9C%8Bmysql%E6%89%8B%E5%86%8C" tabindex="-1">查看mysql手册</h2>
 <p>翻开mysql手册，在<a href="http://dev.mysql.com/doc/refman/5.6/en/getting-unique-id.html">这里</a>找到这一段：</p>
@@ -202,26 +203,13 @@ echo 'execute failed';
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

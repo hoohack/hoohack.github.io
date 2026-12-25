@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="聊聊Hystrix中的命令模式" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2019/2019-03-01-hystrix-command-pattern/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2019/2019-03-01-hystrix-command-pattern/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2019/2019-03-01-hystrix-command-pattern/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>聊聊Hystrix中的命令模式 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -80,7 +81,7 @@ remoteControl.buttonPressed();
 }</p>
 <p>}</p>
 <p>使用命令模式实现此次代码的UML图如下，结合UML图及代码可以看出，这样一来，遥控器只需要实现的是发送执行指令就可以，执行什么指令，就由命令对象去关注这一点，具体要怎么执行，交给接收者去决定。当需要新增指令时，只需要新增命令对象，不需要对遥控器对象进行修改，实现了面向接口编程。同时也可以看到，请求者与接收者通过封装命令对象进行了解耦，当增加指令时，只需要增加命令对象，设置到遥控器，即可实现增加指令的需求，这就是命令模式中可以使用不同请求参数化对象的意思。</p>
-<p><img src="https://www.hoohack.me/assets/images/2019/03/LightOnCommandUML.png" alt="遥控实现UML图"></p>
+<p><img src="/assets/images/2019/03/LightOnCommandUML.png" alt="遥控实现UML图"></p>
 <h2 id="%E7%90%86%E8%A7%A3%E5%91%BD%E4%BB%A4%E6%A8%A1%E5%BC%8F" tabindex="-1">理解命令模式</h2>
 <p>在命令模式中，有四种角色：命令、接收者、调用者以及客户端。</p>
 <p>命令知道具体接收者，也是接收者具体方法的调用方。接收者方法参数的值保存在命令。</p>
@@ -102,7 +103,7 @@ remoteControl.buttonPressed();
 <h3 id="%E7%BC%BA%E7%82%B9" tabindex="-1">缺点</h3>
 <p>命令模式的缺点就是类的数量太多，因为每一个命令都需要新建一个类。</p>
 <h3 id="%E6%A8%A1%E5%BC%8F%E7%BB%93%E6%9E%84%E5%9B%BE" tabindex="-1">模式结构图</h3>
-<p><img src="https://www.hoohack.me/assets/images/2019/03/CommandUML.png" alt="命令模式UML图"></p>
+<p><img src="/assets/images/2019/03/CommandUML.png" alt="命令模式UML图"></p>
 <p>当要调用外部服务时，往往不知道具体的外部服务是谁，也不知道具体做了什么操作，要做的只是指定具体的外部服务，具体要做什么时候怎么执行该操作，由接受者决定，发送者只是知道发出请求就可以。</p>
 <h2 id="hystrix%E4%B8%AD%E7%9A%84%E5%91%BD%E4%BB%A4%E6%A8%A1%E5%BC%8F" tabindex="-1">Hystrix中的命令模式</h2>
 <p>Hystrix使用了命令模式，以Hystrix为例，再介绍一个使用示例。
@@ -162,26 +163,13 @@ simpleHystrixCommand.execute();
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

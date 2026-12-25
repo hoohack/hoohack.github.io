@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="TCP/IP详解读书笔记--链路层" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2015/2015-04-30-read-tcp-ip-illustrated-link-layer/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2015/2015-04-30-read-tcp-ip-illustrated-link-layer/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2015/2015-04-30-read-tcp-ip-illustrated-link-layer/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>TCP/IP详解读书笔记--链路层 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -35,7 +36,7 @@
 <li>为RARP发送RARP请求和接收RARP应答。</li>
 </ul>
 </blockquote>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/tpc-ip-illustrated-1-4.png" alt="img-1-4"></p>
+<p><small>原图暂缺（img-1-4）</small></p>
 <p>##以太网和IEEE 802封装
 以太网这个术语一般是指数字设备公司(Digital Equipment Corp.)、英特尔公司(Int e lCorp.)和Xerox公司在1982年联合公布的一个标准。是当今TCP/IP采用的主要的局域网技术。它采用一种称作CSMA/CD的媒体接入方法，其意思是带冲突检测的载波侦听多路接入(Carrier Sense, Multiple Access with Collision Detection)。它的速率为10 Mb/s，地址为48 bit。</p>
 <p>##SLIP：串行线路IP
@@ -53,7 +54,7 @@ SLIP的全称是Serial Line IP。它是一种在串行线路上对IP数据报进
 </ul>
 </blockquote>
 <p>图2-2中的例子就是含有一个END字符和一个ESC字符的IP报文。</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/tcp-ip-illustruated-2-2.png" alt="img-2-2"></p>
+<p><small>原图暂缺（img-2-2）</small></p>
 <p>###缺陷</p>
 <blockquote>
 <ul>
@@ -78,7 +79,7 @@ PPP包括以下三个部分：</p>
 </ul>
 </blockquote>
 <p>图2-3是PPP数据帧的格式。</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/tcp-ip-illustrated-2-3.png" alt="img-2-3"></p>
+<p><small>原图暂缺（img-2-3）</small></p>
 <p>###说明
 每一帧都以标志字符0x7e开始和结束。紧接着是一个地址字节，值始终是0xff，然后是一个值为0x03的控制字节。接下来是协议字段，类似于以太网中类型字段的功能。当它的值为0x0021时，表示信息字段是一个IP数据报；值为0xc021时，表示信息字段是链路控制数据；值为0x8021时，表示信息字段是网络控制数据。CRC字段(或FCS，帧检验序列)是一个循环冗余检验码，以检测数据帧中的错误。</p>
 <p>标志字符0x7e出现在信息字段中时，PPP需要对它进行转义。</p>
@@ -95,7 +96,7 @@ PPP包括以下三个部分：</p>
 <p>##环回接口
 环回接口(Loopback Interface)，允许运行在同一台主机上的客户程序和服务器程序通过TCP/IP进行通信。A类网络号127就是为环回接口预留的。</p>
 <p>图2-4是环回接口处理I P数据报的简单过程。</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/tcp-ip-illustrated-2-4.png" alt="img-2-4"></p>
+<p><small>原图暂缺（img-2-4）</small></p>
 <p>###关键点</p>
 <blockquote>
 <ul>
@@ -109,7 +110,7 @@ PPP包括以下三个部分：</p>
 <p>##最大传输单元 MTU
 如果IP层有一个数据报要传，而且数据的长度比链路层的MTU还大，那么IP层就需要进行分片(fragmentation)，把数据报分成若干片，这样每一片都小于MTU。</p>
 <p>图2-5列出了一些典型的MTU值，它们摘自RFC 1191[Mogul and Deering 1990]。</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/tcp-ip-illustrated-2-5.png" alt="img-2-5"></p>
+<p><small>原图暂缺（img-2-5）</small></p>
 <p>##路径MTU
 路径MTU。两台通信主机路径中的最小MTU。</p>
 <p>两台主机之间的路径MTU不一定是个常数。它取决于当时所选择的路由。而选路不一定是对称的(从A到B的路由可能与从B到A的路由不同)，因此路径MTU在两个方向上不一定是一致的。</p>
@@ -120,26 +121,13 @@ PPP包括以下三个部分：</p>
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

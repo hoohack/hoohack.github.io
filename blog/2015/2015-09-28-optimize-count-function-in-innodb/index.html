@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="在MySQL的InnoDB存储引擎中count(*)函数的优化" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2015/2015-09-28-optimize-count-function-in-innodb/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2015/2015-09-28-optimize-count-function-in-innodb/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2015/2015-09-28-optimize-count-function-in-innodb/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>在MySQL的InnoDB存储引擎中count(*)函数的优化 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -29,7 +30,7 @@
       <p>写这篇文章之前已经看过了很多数据库方面的优化内容，大部分都是加索引、使用事务、要什么select什么等等。然而，只是停留在阅读的层面上，很少有实践，因为没有遇到真实的项目，一切都是纸上谈兵。实践是检验真理的唯一标准，于是就想在数据库上测试一些性能优化的方案，比如索引之类的，但是不想使用假的数据，于是就想着能不能抓取网上的一些数据来作分析，后来自己通过PHP抓取了一些数据，抓了大约110W的用户数据之后，当然需要统计一下具体的数量，于是我使用了以下的SQL语句（我使用的存储引擎是InnoDB）：</p>
 <p>SELECT COUNT(*) FROM zh_user;</p>
 <p>然而，发现需要运行14-20s的时间才能看到结果。</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/count%E4%BC%98%E5%8C%961.png" alt="select语句"></p>
+<p><small>原图暂缺（select语句）</small></p>
 <p>这样的时间开销在真实的环境的用户体验是十分差的，试想一下，打开一个页面还要等接近20s才能看到数据，别说20s，就算是3s也是十分差的，于是便想在这方面做优化。</p>
 <p>##存储引擎</p>
 <p>在MySQL中，日常开发中比较常用的有MyISAM和InnoDB两种存储引擎。两者之间的其中一个区别是使用count(*)函数计算表的具体行数。</p>
@@ -37,22 +38,22 @@
 <p>##查询优化命令--Explain</p>
 <p>要弄懂查询性能在哪，首先，需要知道导致查询缓慢的瓶颈在哪。explain命令显示的rows是核心的性能指标，rows大，说明mysql需要扫描的行数就多，绝大部分rows大的语句执行一定很快。所以优化语句基本上都是在优化rows。</p>
 <p>首先，看看表的结构：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/count%E4%BC%98%E5%8C%962.png" alt="添加索引前的user表.png"></p>
+<p><small>原图暂缺（添加索引前的user表.png）</small></p>
 <p>表的当前索引：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/count%E4%BC%98%E5%8C%963.png" alt="添加索引前的index结构.png"></p>
+<p><small>原图暂缺（添加索引前的index结构.png）</small></p>
 <p>再看看Explain的结果：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/count%E4%BC%98%E5%8C%964.png" alt="explain结果"></p>
+<p><small>原图暂缺（explain结果）</small></p>
 <p>可以看到，mysql扫描了整个表来执行本次查询。</p>
 <p>##奇怪的地方</p>
 <p>在数据表的设计中，我是添加了唯一索引的，但是后来有一个语句是根据其中一个字段统计数量，当时添加了一个普通的索引，当我再执行了一遍上面的SQL语句，发现只需要0.2-0.3s的时间就能统计出表中的行数。</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/count%E4%BC%98%E5%8C%965.png" alt="图片描述"></p>
+<p><small>原图暂缺（图片描述）</small></p>
 <p>不禁吓了一跳，误打误撞就发现了优化的方法：在InnoDB中，除了唯一索引之外，在其他字段添加一个普通索引（称为辅助索引）就能够提升count(*)函数的性能。但是这是为什么呢？
 加了索引之后的表结构：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/count%E4%BC%98%E5%8C%966.png" alt="添加索引后的user表.png"></p>
+<p><small>原图暂缺（添加索引后的user表.png）</small></p>
 <p>当前的索引：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/count%E4%BC%98%E5%8C%967.png" alt="添加索引后的index结构.png"></p>
+<p><small>原图暂缺（添加索引后的index结构.png）</small></p>
 <p>Explain一下：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/count%E4%BC%98%E5%8C%968.png" alt="图片描述"></p>
+<p><small>原图暂缺（图片描述）</small></p>
 <p>同样是扫描一样的行数，为什么添加一个普通索引就可以提高这么多的性能？于是便开始查找资料和阅读文档弄懂这个问题。</p>
 <p>##count(*)函数执行原理</p>
 <p>正如在不同的存储引擎中，count(<em>)函数的执行是不同的。在MyISAM存储引擎中，count(</em>)函数是直接读取数据表保存的行记录数并返回，而在InnoDB存储引擎中，count(*)函数是先从内存中读取表中的数据到内存缓冲区，然后扫描全表获得行记录数的。在使用count函数中加上where条件时，在两个存储引擎中的效果是一样的，都会扫描全表计算某字段有值项的次数。</p>
@@ -82,26 +83,13 @@
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

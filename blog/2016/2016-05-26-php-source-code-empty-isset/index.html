@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="[PHP源码阅读]empty和isset函数" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2016/2016-05-26-php-source-code-empty-isset/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2016/2016-05-26-php-source-code-empty-isset/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2016/2016-05-26-php-source-code-empty-isset/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>[PHP源码阅读]empty和isset函数 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -57,7 +58,7 @@ $result = isset($a, $b, $c); // false</p>
 <p>找到函数的定义位置</p>
 <p>实际上，empty不是一个函数，而是一个语言结构。语言结构是在PHP程序运行前编译好的，因此不能像之前那样简单地搜索<strong>PHP_FUNCTION empty</strong>或<strong>ZEND_FUNCTION empty</strong>查看其源码。要想看empty等语言结构的源码，先要理解PHP代码执行的机制。</p>
 <p>PHP执行代码会经过4个步骤，其流程图如下所示：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/PHP%E6%89%A7%E8%A1%8C%E6%AD%A5%E9%AA%A4.png" alt="PHP执行步骤"></p>
+<p><img src="/assets/images/2016/05/PHP-exec-process.png" alt="PHP执行步骤"></p>
 <p>在第一个阶段，即Scanning阶段，程序会扫描<strong>zend_language_scanner.l</strong>文件将代码文件转换成语言片段。对于isset和empty函数来说，在<strong>zend_language_scanner.l</strong>文件中搜索empty和isset可以得到函数在此文件中的宏定义如下：</p>
 <p>&lt;ST_IN_SCRIPTING&gt;&quot;isset&quot; {
 return T_ISSET;
@@ -165,30 +166,17 @@ ZVAL_BOOL(&amp;EX_T(opline-&gt;result.var).tmp_var, 0);
 <p>参考文章</p>
 <p>opcode处理函数查找：<a href="http://www.laruence.com/2008/06/18/221.html">http://www.laruence.com/2008/06/18/221.html</a></p>
 <p>PHPopcode深入理解及PHP代码执行步骤：<a href="http://www.php-internals.com/book/?p=chapt02/02-03-03-from-opcode-to-handler">http://www.php-internals.com/book/?p=chapt02/02-03-03-from-opcode-to-handler</a></p>
-<p>更多源码文章，欢迎访问个人主页继续查看：<a href="https://www.hoohack.me">hoohack</a></p>
+<p>更多源码文章，欢迎访问个人主页继续查看：<a href="/">hoohack</a></p>
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

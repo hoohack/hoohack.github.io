@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="你附近的人都有谁，这个功能是怎么实现的？" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2020/2020-09-19-using-redis-geo-find-nearby/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2020/2020-09-19-using-redis-geo-find-nearby/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2020/2020-09-19-using-redis-geo-find-nearby/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>你附近的人都有谁，这个功能是怎么实现的？ | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -46,17 +47,17 @@
 <h2 id="%E4%BD%BF%E7%94%A8%E7%A4%BA%E4%BE%8B" tabindex="-1">使用示例</h2>
 <p>来看看具体是怎么使用的：</p>
 <p><strong>使用GEOADD添加地理位置坐标</strong></p>
-<p><img src="https://www.hoohack.me/assets/images/2020/09/geoadd.jpg" alt="geoadd"></p>
+<p><img src="/assets/images/2020/09/geoadd.jpg" alt="geoadd"></p>
 <p><strong>使用GEORADIUS查找附近的人</strong></p>
-<p><img src="https://www.hoohack.me/assets/images/2020/09/georadius.jpg" alt="georadius"></p>
+<p><img src="/assets/images/2020/09/georadius.jpg" alt="georadius"></p>
 <p><strong>使用GEORADIUSBYMEMBER查找附近的人</strong></p>
-<p><img src="https://www.hoohack.me/assets/images/2020/09/georadiusbymember.jpg" alt="georadiusbymember"></p>
+<p><img src="/assets/images/2020/09/georadiusbymember.jpg" alt="georadiusbymember"></p>
 <h2 id="%E4%BD%BF%E7%94%A8%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9" tabindex="-1">使用注意事项</h2>
 <p>1、异常</p>
 <p>注意在Java应用代码中调用georadius和georadiusbymember这两个指令，在没有数据的时候，会抛异常<code> redis.clients.jedis.exceptions.JedisDataException</code>，所以在使用这个命令的时候，需要对方法进行try...catch...，或者自己封装一层，如果没有数据或者异常的时候返回空的数据。</p>
 <p>2、如何删除单个用户的位置数据</p>
 <p>Redis的Geo只提供了六个命令，没有提供删除地理位置的指令，而Redis-geo的底层数据结构是ZSET，因此可以通过ZREM命令来删除某个成员的位置元素。</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/09/zrem-geo.jpg" alt="zrem-geo"></p>
+<p><img src="/assets/images/2020/09/zrem-geo.jpg" alt="zrem-geo"></p>
 <p>3、单位</p>
 <p>查询出来的距离单位，就是查询时指定的单位，比如查询时指定了km，那么距离的单位就是km。</p>
 <p>4、经纬度1度的跨度是多少</p>
@@ -68,7 +69,7 @@
 <p>Redis的Geo功能底层使用的数据结构是ZSET，算法是geohash算法。</p>
 <h3 id="z%E9%98%B6%E6%9B%B2%E7%BA%BF" tabindex="-1">Z阶曲线</h3>
 <p>Z阶曲线如下所示，曲线看起来比较清晰，生成一个Z阶曲线只需要把每个Z的首尾相连即可。</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/09/Z-line.jpg" alt="Z-line"></p>
+<p><img src="/assets/images/2020/09/Z-line.jpg" alt="Z-line"></p>
 <h3 id="geohash%E6%8F%8F%E8%BF%B0" tabindex="-1">Geohash描述</h3>
 <p>Geohash是一种位置编码算法，它是基于<a href="https://en.wikipedia.org/wiki/Z-order_curve">Z阶曲线</a>，把空间区域分割为多个网格/桶来存储，Geohash对地理位置编码后保存到字符串中。</p>
 <p>Geohash保证，如果编码得到的字符串的共同前缀长度越长，两点之间的距离就越近，但是反过来是不保证的，两个很接近的点，可以有不同的/很少的共同字符串前缀。嗯，这是一个充分不必要条件。</p>
@@ -317,11 +318,11 @@
 <h3 id="%E7%BC%96%E7%A0%81%E7%BB%84%E5%90%88" tabindex="-1">编码组合</h3>
 <p>经过计算，纬度的编码序列：1010000011，经度的编码序列：1101000001。</p>
 <p>编码后得到的经纬度二进制再进行重新组合，每一个经纬度都是一组数据，纬度放奇数位，经度保存在偶数位，从左到右，下标从0开始，组合后的编码序列：11100 11000 00000 00111，转化为十进制后，分别是28 24 0 13，根据Geohas使用的Base32编码，得到的编码字符串是ws0e。</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/09/base32.png" alt="base32"></p>
+<p><img src="/assets/images/2020/09/base32.png" alt="base32"></p>
 <p>验证编码结果：</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/09/geohash.jpg" alt="geohash"></p>
+<p><img src="/assets/images/2020/09/geohash.jpg" alt="geohash"></p>
 <p>至于为什么要把经纬度分别安排在奇数和偶数位，前面提到，Geohash是基于Z阶曲线实现的，如下图所示，Z阶曲线实现中，空间被划分为多个网格，x 轴就是纬度，y轴就是经度。经度放偶数位，纬度放奇数位就是这样而来的。</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/09/z-line-grid.jpg" alt="z-line-grid"></p>
+<p><img src="/assets/images/2020/09/z-line-grid.jpg" alt="z-line-grid"></p>
 <h2 id="redis%E4%B8%AD%E6%9F%A5%E6%89%BE%E8%B7%9D%E7%A6%BB" tabindex="-1">Redis中查找距离</h2>
 <p>进行了编码和数据存储之后，就可以查询中心点附近的地理位置。</p>
 <p>在Redis中的实现代码这里不展开了，有兴趣的可参考这份代码注释：<a href="https://blog.huangz.me/diary/2015/annotated-redis-geo-source.html">https://blog.huangz.me/diary/2015/annotated-redis-geo-source.html</a></p>
@@ -342,26 +343,13 @@
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

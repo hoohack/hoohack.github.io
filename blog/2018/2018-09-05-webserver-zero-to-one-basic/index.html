@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="［从0到1编写服务器］准备知识" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2018/2018-09-05-webserver-zero-to-one-basic/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2018/2018-09-05-webserver-zero-to-one-basic/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2018/2018-09-05-webserver-zero-to-one-basic/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>［从0到1编写服务器］准备知识 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -38,9 +39,9 @@
 </blockquote>
 <p>对于旧时代人而言，一开始的通信方式是写信、飞鸽传书，之后就是电话，而服务器之间的通信就通过网络来进行，而在通信过程中，最需要掌握的就是如何建立连接，然后确保连接成功，如何在网络中传递数据，数据传递的格式是怎样的（协议），等等。</p>
 <p>网络通信要解决的首要问题是如何唯一地标示一个通信的主体，比如网络上的两台服务器，如果无法唯一地标示两台服务器，那么就无法建立唯一的连接，通信自然也就无从谈起；再比如网络上的两个服务：两个用户使用微信通信，如果不能唯一标示两个微信客户端应用，A想发给B的消息却发送到C了，那么用户的通信就会变得混乱。</p>
-<p><img src="https://www.hoohack.me/assets/images/2018/09/TCP-Communicate.png" alt="通信"></p>
+<p><img src="/assets/images/2018/09/TCP-Communicate.png" alt="通信"></p>
 <p>在机器上，我们通过进程ID来唯一标识一个进程，在网络中，ip地址唯一标识了网站中的一台计算机，而服务的端口号则唯一标识了计算机上的一个应用服务，IP地址+端口则能唯一标识网络中通信的唯一一个通信主体。</p>
-<p><img src="https://www.hoohack.me/assets/images/2018/09/mark-communicate.png" alt="唯一标识通信载体"></p>
+<p><img src="/assets/images/2018/09/mark-communicate.png" alt="唯一标识通信载体"></p>
 <p>另一个问题就是通信的实现，通过什么样的方式、使用什么协议可以完成一次通信呢？这就是TCP/IP做的事情，要了解通信的实现，就需要学习socket以及它的相关api。</p>
 <h3 id="socket%E4%BB%8B%E7%BB%8D" tabindex="-1">socket介绍</h3>
 <p>socket直译的意思就是网络套接字， 是一种操作系统提供的进程间通信机制。下面是从维基百科参考的解释：</p>
@@ -50,7 +51,7 @@
 <p>个人的理解，socket就是操作系统用于定义操作计算机网络通信的一个媒介。</p>
 <h3 id="socketapi" tabindex="-1">socketAPI</h3>
 <p>对于一次TCP连接而言，建立连接主要通过socket、bind、listen、accept这些API，整个流程如下图所示：</p>
-<p><img src="https://www.hoohack.me/assets/images/2018/09/TCP-Connect.png" alt="TCP连接"></p>
+<p><img src="/assets/images/2018/09/TCP-Connect.png" alt="TCP连接"></p>
 <p>下面简单介绍下这些API的用法和函数参数的含义，更详细的操作可以直接读<a href="http://man7.org">man page文档</a>。</p>
 <h4 id="socket%EF%BC%88%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E7%94%A8%E4%BA%8E%E9%80%9A%E4%BF%A1%E7%9A%84%E8%8A%82%E7%82%B9%EF%BC%89" tabindex="-1">socket（创建一个用于通信的节点）</h4>
 <pre class="language-c"><code class="language-c"><span class="token keyword">int</span> <span class="token function">socket</span><span class="token punctuation">(</span><span class="token keyword">int</span> domain<span class="token punctuation">,</span> <span class="token keyword">int</span> type<span class="token punctuation">,</span> <span class="token keyword">int</span> protocol<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre>
@@ -111,7 +112,7 @@ fd：已经打开的文件描述符</p>
 <h3 id="%E8%AF%AD%E8%A8%80%E5%9F%BA%E7%A1%80" tabindex="-1">语言基础</h3>
 <p>本次的demo选用的都是C语言，无可否认，使用C语言编写服务器真的特别麻烦。但是个人比较喜欢C语言（虽然C语言比较水，但就是喜欢它），觉得它是一门特别优秀的语言，而且C语言最接近计算机底层的操作，程序出现各种错误和内存操作都需要程序员去考虑，涉及到的内存细节也更多，这些情况在更高级比如Java、Go这些语言里是很少能见到的，这样一来，除了能通过此练习巩固编程思维之外，还能了解到高级语言的API是如何封装的，怎么考虑异常情况等等，如果是自己设计的话，会怎么编写出强壮且维护性强的API。因此，学习服务器编程，需要准备一些C语言的基础，当然，一边练习一边学习也是可以的。</p>
 <h3 id="%E5%B0%8F%E7%BB%93" tabindex="-1">小结</h3>
-<p><img src="https://www.hoohack.me/assets/images/2018/09/server-learning.png" alt="服务器准备">
+<p><img src="/assets/images/2018/09/server-learning.png" alt="服务器准备">
 本次主要描述了为什么需要学习网络编程，同时介绍了网络交互的本质，以及计算机通信的方式，还有一些常用到的API。通过了解这些介绍，可以着手去学习基础知识，为之后编写服务器打下坚实的基础。
 再次强调，网络基础真的很重要，只要开发工作涉及到网络交互，那么不管是开发还是调试功能，都会起到非常重要的作用。</p>
 <p>原创文章，文笔有限，才疏学浅，文中若有不正之处，万望告知。</p>
@@ -119,26 +120,13 @@ fd：已经打开的文件描述符</p>
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

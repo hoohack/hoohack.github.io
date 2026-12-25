@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="在OpenSUSE下编译安装Nginx" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2016/2016-01-27-compile-install-nginx-in-opensuse/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2016/2016-01-27-compile-install-nginx-in-opensuse/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2016/2016-01-27-compile-install-nginx-in-opensuse/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>在OpenSUSE下编译安装Nginx | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -72,9 +73,9 @@ make &amp;&amp; make install</p>
 <h3 id="%E6%B5%8B%E8%AF%95%E5%AE%89%E8%A3%85%E7%BB%93%E6%9E%9C" tabindex="-1">测试安装结果</h3>
 <p>通过命令<code>/usr/local/nginx/nginx</code>运行nginx</p>
 <p>在命令行下输入 <code>netstat -ptnl | grep 'nginx'</code> 查看nginx是否启动成功</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/nginx-start-result.png" alt="nginx启动结果"></p>
+<p><img src="/assets/images/2016/01/nginx-start-result.png" alt="nginx启动结果"></p>
 <p>打开浏览器，输入localhost，如果看到下面的Welcome nginx页面说明安装成功了</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/Nginx-welcome-page.png" alt="Welcome nginx页面"></p>
+<p><img src="/assets/images/2016/01/Nginx-welcome-page.png" alt="Welcome nginx页面"></p>
 <h3 id="%E6%B7%BB%E5%8A%A0%E5%90%AF%E5%8A%A8%E8%84%9A%E6%9C%AC" tabindex="-1">添加启动脚本</h3>
 <p>安装完成后，如果需要在命令行下启动和停止nginx，或者添加开机启动任务，需要添加脚本到<code>/etc/init.d/</code>目录。</p>
 <p>脚本文件：</p>
@@ -145,26 +146,13 @@ chkconfig --level 2345 nginx on</p>
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

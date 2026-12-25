@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="［Redis源码阅读］当你输入get/set命令的时候，redis做了什么" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2018/2018-06-11-what-happen-when-you-use-get-set/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2018/2018-06-11-what-happen-when-you-use-get-set/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2018/2018-06-11-what-happen-when-you-use-get-set/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>［Redis源码阅读］当你输入get/set命令的时候，redis做了什么 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -26,7 +27,7 @@
       2018/06/11
     </div>
     <div>
-      <p><a href="https://www.hoohack.me/2018/05/26/read-redis-src-how-server-start">上一篇文章</a>介绍了redis-server的启动过程，服务端启动之后，就启动事件循环机制监听新事件的到来，此时不同的客户端就可以通过发送指令的方式请求server并得到处理结果的回复。在开发过程中，用到最多的就是get和set命令，那么，当我们输入get/set命令时，redis做了什么呢？</p>
+      <p><a href="/blog/2018/2018-05-26-read-redis-src-how-server-start/">上一篇文章</a>介绍了redis-server的启动过程，服务端启动之后，就启动事件循环机制监听新事件的到来，此时不同的客户端就可以通过发送指令的方式请求server并得到处理结果的回复。在开发过程中，用到最多的就是get和set命令，那么，当我们输入get/set命令时，redis做了什么呢？</p>
 <h2 id="redis-cli%E5%90%AF%E5%8A%A8" tabindex="-1">redis-cli启动</h2>
 <p>了解命令是如何使用之前，先了解下redis-client启动时做了什么。redis客户端有多种实现，不同的语言也有自己的实现，在这里可以看到各种版本：<a href="https://redis.io/clients">redis版本</a>，平常调试过程中比较常用的是redis-client，即命令行的形式，redis-client的主要实现代码在<code>redis-cli.h</code>和<code>redis-cli.c</code>。redis-client的启动入口是在main函数，阅读代码可以看到是先给config设置属性，然后判断客户端使用哪种模式启动，启动模式有：Latency、Latency分布式、从库、获取RDB、查找大key、管道、Stat、Scan、LRU、Intrinsic Latency、交互模式。我们用的命令行就是交互模式。</p>
 <p>在redis整个连接过程中，使用了redisContext结构体来保存连接的上下文，看看结构体的定义：</p>
@@ -224,11 +225,11 @@ void setKey(redisDb *db, robj *key, robj *val) {
 </code></pre>
 <p><code>setGenericCommand</code>调用<code>setKey</code>函数将<strong>key-value</strong>的键值对添加到数据库，setKey调用<code>dictFind</code>函数查找key是否在数据库，如果在数据库，就用value覆盖旧值，否则将key-value添加到数据库。对于本文的例子，因为<strong>username:1234</strong>这个key不存在，<code>dictFind</code>查找返回的是空，因此函数<code>dbAdd</code>被调用，<code>dbAdd</code>函数只会在key不存在当前数据库的情况下被调用。</p>
 <p>redis中的键值对都会保存到dict（字典对象）数据结构中。
-dict数据结构的介绍可见之前的文章：<a href="https://www.hoohack.me/2018/01/07/read-redis-src-dict">dict字典的实现</a>。具体操作API实现直接看代码：<a href="https://github.com/hoohack/read-redis-src/blob/master/redis-4.0/src/dict.c">dict.c</a>。</p>
+dict数据结构的介绍可见之前的文章：<a href="/blog/2018/2018-01-07-read-redis-src-dict/">dict字典的实现</a>。具体操作API实现直接看代码：<a href="https://github.com/hoohack/read-redis-src/blob/master/redis-4.0/src/dict.c">dict.c</a>。</p>
 <p>追踪dbAdd函数代码细节可以发现，调用了<code>dictAdd</code>函数执行具体的操作，<code>_dictKeyIndex</code>函数为key返回合适的字典数组下标，然后分配内存保存新节点，将节点添加到哈希表中，并设置key和value的具体值。操作成功后，返回<strong>DICT_OK</strong>，否则返回<strong>DICT_ERR</strong>。</p>
 <p>现在，username:1234已经设置了值，如果再次调用命令：<code>get username:1234</code>，过程跟上面描述的一样，到了<code>dictFind</code>阶段，函数能在数据库中找到<code>key username:1234</code>，函数返回的结果不为空，因此调用dictGetVal函数获取key的值，然后调用<code>addReply</code>返回对象的值。</p>
-<p>至此，set/get命令的整个流程到此结束，通读一遍可能还会有点懵逼，因此根据本次分享的内容再加一个图，看完这个图再回顾整个流程可以加深理解。<a href="https://www.hoohack.me/assets/images/2018/06/redis-call-strace.jpg">查看大图</a></p>
-<p><img src="https://www.hoohack.me/assets/images/2018/06/redis-call-strace.jpg" alt="redis调用链路"></p>
+<p>至此，set/get命令的整个流程到此结束，通读一遍可能还会有点懵逼，因此根据本次分享的内容再加一个图，看完这个图再回顾整个流程可以加深理解。<a href="/assets/images/2018/06/redis-call-strace.jpg">查看大图</a></p>
+<p><img src="/assets/images/2018/06/redis-call-strace.jpg" alt="redis调用链路"></p>
 <h2 id="%E6%80%BB%E7%BB%93" tabindex="-1">总结</h2>
 <p>通过本次的学习，从外层代码一只追溯到底层的网络代码实现，了解到了很多网络知识和代码封装技巧，再次感叹redis代码的优美。也借此机会将学习到的内容分享出来，如果有需要查看其它命令实现或者其他函数实现，也可以作为一次参考。</p>
 <p>参考文章：<a href="https://pauladamsmith.com/blog/2011/03/redis_get_set.html">More Redis internals: Tracing a GET &amp; SET</a></p>
@@ -236,26 +237,13 @@ dict数据结构的介绍可见之前的文章：<a href="https://www.hoohack.me
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

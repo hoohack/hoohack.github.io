@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="PHP过滤HTML数据" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2015/2015-02-05-php-filter-html/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2015/2015-02-05-php-filter-html/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2015/2015-02-05-php-filter-html/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>PHP过滤HTML数据 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -28,7 +29,7 @@
     <div>
       <h2 id="%E5%88%86%E4%BA%AB%E4%B8%A4%E4%B8%AA%E8%BF%87%E6%BB%A4html%E6%A0%87%E7%AD%BE%E7%9A%84%E6%96%B9%E6%B3%95%E3%80%82" tabindex="-1">分享两个过滤HTML标签的方法。</h2>
 <h3 id="%E4%B8%80%E3%80%81%E4%BD%BF%E7%94%A8%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E8%BF%87%E6%BB%A4html%E6%A0%87%E7%AD%BE" tabindex="-1">一、使用正则表达式过滤html标签</h3>
-<p>$html_data = &quot;&lt;a href=&quot;#&quot;&gt;<a href="http://www.hoohack.me">www.hoohack.me</a>&lt;/a&gt;&quot;;
+<p>$html_data = &quot;&lt;a href=&quot;#&quot;&gt;hoohack.github.io&lt;/a&gt;&quot;;
 preg_replace(&quot;/(&lt;/?)(w+)([^&gt;]*&gt;)/e&quot;, &quot;'\1'.strtoupper('\2').'\3'&quot;, $html_data);</p>
 <h3 id="%E4%BA%8C%E3%80%81php%E5%86%85%E7%BD%AE%E5%87%BD%E6%95%B0strip_tags" tabindex="-1">二、PHP内置函数strip_tags</h3>
 <h4 id="%E5%87%BD%E6%95%B0%E8%AF%B4%E6%98%8E" tabindex="-1">函数说明</h4>
@@ -36,7 +37,7 @@ preg_replace(&quot;/(&lt;/?)(w+)([^&gt;]*&gt;)/e&quot;, &quot;'\1'.strtoupper('\
 <p>string strip_tags ( string $str [, string $allowable_tags ] )</p>
 </blockquote>
 <h4 id="%E4%BD%BF%E7%94%A8%E7%A4%BA%E4%BE%8B%E4%BB%A3%E7%A0%81" tabindex="-1">使用示例代码</h4>
-<p>$str = &quot;&lt;a href='#'&gt;<a href="http://www.hoohack.me">www.hoohack.me</a>&lt;/a&gt;&lt;img src=''&gt;&lt;p&gt;hello&lt;/p&gt;&quot;;</p>
+<p>$str = &quot;&lt;a href='#'&gt;hoohack.github.io&lt;/a&gt;&lt;img src=''&gt;&lt;p&gt;hello&lt;/p&gt;&quot;;</p>
 <p>$newStr = strip_tags($str);                               //过滤所有html标签</p>
 <p>$strNoImg = strip_tags($str,&quot;&lt;a&gt;&quot;);                       //仅过滤(某种标签，这里是a)标签</p>
 <p>$multiStr = strip_tags($str,&quot;&lt;a&gt;&lt;p&gt;&quot;);                    //过滤多种标签</p>
@@ -46,26 +47,13 @@ preg_replace(&quot;/(&lt;/?)(w+)([^&gt;]*&gt;)/e&quot;, &quot;'\1'.strtoupper('\
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

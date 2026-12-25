@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="聊聊服务灾备" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2020/2020-02-06-talk-about-disaster-recovery/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2020/2020-02-06-talk-about-disaster-recovery/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2020/2020-02-06-talk-about-disaster-recovery/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>聊聊服务灾备 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -31,7 +32,7 @@
 <p>当时开始要做灾备的原因，是因为有一次机房A故障了，当时大部分的服务都不可以用：时长上涨、接口失败，原因是：</p>
 <p>1、很多服务都部署到A机房了，导致大部分服务不可用</p>
 <p>2、服务依赖的数据服务（MySQL、Redis）是单点</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/02/SinglePointDeploy.png" alt=""></p>
+<p><img src="/assets/images/2020/02/SinglePointDeploy.png" alt=""></p>
 <p>出现的问题表现是：时长上涨和接口失败，导致了页面不可用、服务受损。</p>
 <p>这个问题的根本原因是出现服务单点的情况，没有备用的服务可以切换，导致请求/服务上游一直等待，等待一定时间后，就失败了。</p>
 <p>知道问题的根本原因后，解决问题的核心方向就是解决单点问题，解决单点问题的方案有：服务冗余（多一份可用的服务），做灾备。</p>
@@ -89,7 +90,7 @@
 <p>以上的这些理论是多次反复实践得出的总结，以笔者自己做灾备的经历，给大家分享我遇到过的两个比较大的坑。</p>
 <h3 id="%E7%9C%9F%E7%9A%84%E5%8F%AA%E6%98%AF%E9%87%8D%E8%AF%95%E5%B0%B1%E5%AE%8C%E4%BA%86%E5%90%97%EF%BC%9F%E6%B5%81%E9%87%8F%E6%9A%B4%E6%B6%A8%EF%BC%8C%E6%8B%96%E5%9E%AE%E6%9C%8D%E5%8A%A1" tabindex="-1">真的只是重试就完了吗？流量暴涨，拖垮服务</h3>
 <p>接口A，依赖服务B，B依赖服务C，部署情况如下：</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/02/MultiRetryDeploy.png" alt=""></p>
+<p><img src="/assets/images/2020/02/MultiRetryDeploy.png" alt=""></p>
 <p>当时做了双活+网关重试+负载均衡的部署，出现的情况是B-&gt;C超时，导致A接口响应太慢，这里B-&gt;C有两次重试，A-&gt;B也有两次重试，接口超时时间太长，网关判断接口失败，于是也做了两次重试，最终的结果是，同一个接口，有<code>2*2*2=8</code>倍的流量，导致服务C的请求量暴涨，于是将服务C的进程池耗尽，服务499了，最终接口A一直都是失败，直到B-&gt;C之间的网络恢复才正常。</p>
 <p>这次的故障得出的结论是：</p>
 <p>1、重试不能单纯加上就完事了，需要看下游的依赖是否满足重试</p>
@@ -97,7 +98,7 @@
 <p>3、重要的接口，除了重试以外，还可以做部分数据降级提高接口高可用性</p>
 <h3 id="%E6%9C%BA%E6%88%BF%E6%9C%8D%E5%8A%A1%E2%80%9C%E5%AD%A4%E5%B2%9B%E2%80%9D" tabindex="-1">机房服务“孤岛”</h3>
 <p>有接口A，B、C两个服务，A-B之间通过外网相连，B-C之间通过内网相连。异常情况是B-C之间网络不通，外网流量通过接口A进入到B，B依赖C，但是B-C之间不通，B调用C会不断重试，直到全部重试都失败了，才会返回网络错误。这样一来，接口A并不知道B服务失败，用户侧体验是一直等待，然后显示失败。理想的做法是希望能在B-C网络不通的情况下将后续到来的流量拒绝掉，快速响应失败的结果。</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/02/IsolatedIsland.png" alt=""></p>
+<p><img src="/assets/images/2020/02/IsolatedIsland.png" alt=""></p>
 <p>要做到这一点，就需要让服务B“自杀”，如果应用侧发现B-C之间的网络出现异常，就让B返回失败错误码，不再进行重试。</p>
 <h2 id="%E9%9C%80%E8%A6%81%E6%B3%A8%E6%84%8F%E7%9A%84%E7%82%B9" tabindex="-1">需要注意的点</h2>
 <h3 id="%E4%B8%8D%E8%83%BD%E8%84%B1%E7%A6%BB%E4%B8%9A%E5%8A%A1" tabindex="-1">不能脱离业务</h3>
@@ -113,26 +114,13 @@
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

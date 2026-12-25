@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="【nginx配置】nginx做非80端口转发" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2015/2015-12-10-nginx-non80-port-forward/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2015/2015-12-10-nginx-non80-port-forward/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2015/2015-12-10-nginx-non80-port-forward/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>【nginx配置】nginx做非80端口转发 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -29,7 +30,7 @@
       <h2 id="%E4%B8%80%E4%B8%AA%E5%9C%BA%E6%99%AF" tabindex="-1">一个场景</h2>
 <p>最近在使用PHP重写一个使用JAVA写的项目，因为需要查看之前的项目，所以要在本地搭建一个Tomcat来跑JAVA的项目。搭建成功后，因为Tomcat监听的端口是8080，因此，访问的URL前缀是<code>localhost:8080</code>，每次访问项目的时候都要先输入这一串内容，感觉比较繁杂，所以想着将其变成<code>localhost</code>来访问，但是这样的话就是访问80端口了，要达到目的，就得做端口转发。笔者见识比较少，暂时想到的是使用Nginx/Apache等程序做转发。如果有更好的方案，欢迎指教。</p>
 <h2 id="%E5%A2%9E%E5%8A%A0nginx%E8%99%9A%E6%8B%9F%E4%B8%BB%E6%9C%BA" tabindex="-1">增加Nginx虚拟主机</h2>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/nginx%E9%85%8D%E7%BD%AE.jpg" alt="nginx配置"></p>
+<p><small>原图暂缺（nginx配置）</small></p>
 <p>要做Nginx的转发，当然就要对Nginx做配置。可以通过添加虚拟主机配置来增强Nginx的功能。首先看看Nginx的配置文件，笔者的Nginx文件是在<code>/etc/nginx/nginx.conf</code>。从上图可以看到Nginx在最后引入了<code>vhosts.d</code>目录下的配置文件。那么就要在<code>/etc/nginx/vhosts.d</code>目录下创建以.conf为后缀的文件（如果该目录不存在需要自己创建）。</p>
 <h2 id="nginx%E5%81%9A%E9%9D%9E80%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91" tabindex="-1">Nginx做非80端口转发</h2>
 <p>要做转发，可以使用Nginx的<code>proxy_pass</code>配置项。Nginx监听80端口，接收到请求之后就会转发到要转发的URL。具体的配置如下:</p>
@@ -58,26 +59,13 @@ proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

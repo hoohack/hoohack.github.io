@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="【php爬虫】百万级别知乎用户数据爬取与分析" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2015/2015-09-30-php-spider-millons-of-zhihu-user-analyze/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2015/2015-09-30-php-spider-millons-of-zhihu-user-analyze/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2015/2015-09-30-php-spider-millons-of-zhihu-user-analyze/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>【php爬虫】百万级别知乎用户数据爬取与分析 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -28,7 +29,7 @@
     <div>
       <p>代码托管地址：<a href="https://github.com/hoohackHu/zhihuSpider">https://github.com/hoohackHu/zhihuSpider</a></p>
 <p>这次抓取了110万的用户数据，数据分析结果如下：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/%E7%9F%A5%E4%B9%8E%E6%95%B0%E6%8D%AE%E7%BB%9F%E8%AE%A1%E5%9B%BE.png" alt="知乎数据统计图.png"></p>
+<p><small>原图暂缺（知乎数据统计图.png）</small></p>
 <p>##开发前的准备
 安装Linux系统（Ubuntu14.04），在VMWare虚拟机下安装一个Ubuntu；</p>
 <p>安装PHP5.6或以上版本；</p>
@@ -37,7 +38,7 @@
 <p>##使用PHP的curl扩展抓取页面数据
 PHP的curl扩展是PHP支持的允许你与各种服务器使用各种类型的协议进行连接和通信的库。</p>
 <p>本程序是抓取知乎的用户数据，要能访问用户个人页面，需要用户登录后的才能访问。当我们在浏览器的页面中点击一个用户头像链接进入用户个人中心页面的时候，之所以能够看到用户的信息，是因为在点击链接的时候，浏览器帮你将本地的cookie带上一齐提交到新的页面，所以你就能进入到用户的个人中心页面。因此实现访问个人页面之前需要先获得用户的cookie信息，然后在每次curl请求的时候带上cookie信息。在获取cookie信息方面，我是用了自己的cookie，在页面中可以看到自己的cookie信息：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/%E7%88%AC%E8%99%AB-%E6%9F%A5%E7%9C%8Bcookie.jpg" alt="爬虫-查看cookie.jpg"></p>
+<p><small>原图暂缺（爬虫-查看cookie.jpg）</small></p>
 <p>一个个地复制，以&quot;__utma=?;__utmb=?;&quot;这样的形式组成一个cookie字符串。接下来就可以使用该cookie字符串来发送请求。</p>
 <p>初始的示例：</p>
 <p>$url = '<a href="http://www.zhihu.com/people/mora-hu/about">http://www.zhihu.com/people/mora-hu/about</a>'; //此处mora-hu代表用户ID
@@ -56,17 +57,17 @@ return $result;  //抓取的结果</p>
 <pre class="language-php"><code class="language-php">    <span class="token keyword">function</span> <span class="token function-definition function">getImg</span><span class="token punctuation">(</span><span class="token variable">$url</span><span class="token punctuation">,</span> <span class="token variable">$u_id</span><span class="token punctuation">)</span><br>    <span class="token punctuation">{</span><br>        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token function">file_exists</span><span class="token punctuation">(</span><span class="token string single-quoted-string">'./images/'</span> <span class="token operator">.</span> <span class="token variable">$u_id</span> <span class="token operator">.</span> <span class="token string double-quoted-string">".jpg"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><br>        <span class="token punctuation">{</span><br>            <span class="token keyword">return</span> <span class="token string double-quoted-string">"images/<span class="token interpolation"><span class="token variable">$u_id</span></span>"</span> <span class="token operator">.</span> <span class="token string single-quoted-string">'.jpg'</span><span class="token punctuation">;</span><br>        <span class="token punctuation">}</span><br>        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">empty</span><span class="token punctuation">(</span><span class="token variable">$url</span><span class="token punctuation">)</span><span class="token punctuation">)</span><br>        <span class="token punctuation">{</span><br>            <span class="token keyword">return</span> <span class="token string single-quoted-string">''</span><span class="token punctuation">;</span><br>        <span class="token punctuation">}</span><br>        <span class="token variable">$context_options</span> <span class="token operator">=</span> <span class="token keyword">array</span><span class="token punctuation">(</span>  <br>            <span class="token string single-quoted-string">'http'</span> <span class="token operator">=></span>  <br>            <span class="token keyword">array</span><span class="token punctuation">(</span><br>                <span class="token string single-quoted-string">'header'</span> <span class="token operator">=></span> <span class="token string double-quoted-string">"Referer:http://www.zhihu.com"</span><span class="token comment">//带上referer参数</span><br>        　　<span class="token punctuation">)</span><br>    　　<span class="token punctuation">)</span><span class="token punctuation">;</span><br><br>        <span class="token variable">$context</span> <span class="token operator">=</span> <span class="token function">stream_context_create</span><span class="token punctuation">(</span><span class="token variable">$context_options</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <br>        <span class="token variable">$img</span> <span class="token operator">=</span> <span class="token function">file_get_contents</span><span class="token punctuation">(</span><span class="token string single-quoted-string">'http:'</span> <span class="token operator">.</span> <span class="token variable">$url</span><span class="token punctuation">,</span> <span class="token constant boolean">FALSE</span><span class="token punctuation">,</span> <span class="token variable">$context</span><span class="token punctuation">)</span><span class="token punctuation">;</span><br>        <span class="token function">file_put_contents</span><span class="token punctuation">(</span><span class="token string single-quoted-string">'./images/'</span> <span class="token operator">.</span> <span class="token variable">$u_id</span> <span class="token operator">.</span> <span class="token string double-quoted-string">".jpg"</span><span class="token punctuation">,</span> <span class="token variable">$img</span><span class="token punctuation">)</span><span class="token punctuation">;</span><br>        <span class="token keyword">return</span> <span class="token string double-quoted-string">"images/<span class="token interpolation"><span class="token variable">$u_id</span></span>"</span> <span class="token operator">.</span> <span class="token string single-quoted-string">'.jpg'</span><span class="token punctuation">;</span><br>    <span class="token punctuation">}</span></code></pre>
 <p>###爬取更多用户
 抓取了自己的个人信息后，就需要再访问用户的关注者和关注了的用户列表获取更多的用户信息。然后一层一层地访问。可以看到，在个人中心页面里，有两个链接如下：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/%E7%88%AC%E8%99%AB-%E6%9F%A5%E7%9C%8B%E9%93%BE%E6%8E%A5.jpg" alt="爬虫-查看链接.jpg"></p>
+<p><small>原图暂缺（爬虫-查看链接.jpg）</small></p>
 <p>这里有两个链接，一个是关注了，另一个是关注者，以“关注了”的链接为例。用正则匹配去匹配到相应的链接，得到url之后用curl带上cookie再发一次请求。抓取到用户关注了的用于列表页之后，可以得到下面的页面：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/%E7%88%AC%E8%99%AB-%E6%9F%A5%E7%9C%8B%E7%94%A8%E6%88%B7%E4%BF%A1%E6%81%AF.jpg" alt="爬虫-查看用户信息.jpg"></p>
+<p><small>原图暂缺（爬虫-查看用户信息.jpg）</small></p>
 <p>分析页面的html结构，因为只要得到用户的信息，所以只需要框住的这一块的div内容，用户名都在这里面。可以看到，用户关注了的页面的url是：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/%E7%88%AC%E8%99%AB-%E6%9F%A5%E7%9C%8B%E9%A1%B5%E9%9D%A2%E9%93%BE%E6%8E%A5%E5%9C%B0%E5%9D%80.jpg" alt="爬虫-查看页面链接地址.jpg"></p>
+<p><small>原图暂缺（爬虫-查看页面链接地址.jpg）</small></p>
 <p>不同的用户的这个url几乎是一样的，不同的地方就在于用户名那里。用正则匹配拿到用户名列表，一个一个地拼url，然后再逐个发请求（当然，一个一个是比较慢的，下面有解决方案，这个稍后会说到）。进入到新用户的页面之后，再重复上面的步骤，就这样不断循环，直到达到你所要的数据量。</p>
 <p>###Linux统计文件数量
 脚本跑了一段时间后，需要看看究竟获取了多少图片，当数据量比较大的时候，打开文件夹查看图片数量就有点慢。脚本是在Linux环境下运行的，因此可以使用Linux的命令来统计文件数量：</p>
 <p>ls -l | grep &quot;^-&quot; | wc -l</p>
 <p>其中， <code>ls -l</code> 是长列表输出该目录下的文件信息（这里的文件可以是目录、链接、设备文件等）； <code>grep &quot;^-&quot;</code> 过滤长列表输出信息， <code>&quot;^-&quot;</code>  只保留一般文件，如果只保留目录是 <code>&quot;^d&quot;</code> ； <code>wc -l</code> 是统计输出信息的行数。下面是一个运行示例：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/%E7%88%AC%E8%99%AB-%E7%BB%9F%E8%AE%A1%E6%96%87%E4%BB%B6%E6%95%B0%E9%87%8F.png" alt="爬虫-统计文件数量.png"></p>
+<p><small>原图暂缺（爬虫-统计文件数量.png）</small></p>
 <p>###插入MySQL时重复数据的处理
 程序运行了一段时间后，发现有很多用户的数据是重复的，因此需要在插入重复用户数据的时候做处理。处理方案如下：</p>
 <p>1）插入数据库之前检查数据是否已经存在数据库；</p>
@@ -108,7 +109,7 @@ echo &quot;Child $status completed\n&quot;;
 实现了多进程编程之后，就想着多开几条进程不断地抓取用户的数据，后来开了8调进程跑了一个晚上后发现只能拿到20W的数据，没有多大的提升。于是查阅资料发现，根据系统优化的CPU性能调优，程序的最大进程数不能随便给的，要根据CPU的核数和来给，最大进程数最好是cpu核数的2倍。因此需要查看cpu的信息来看看cpu的核数。在Linux下查看cpu的信息的命令：</p>
 <p>cat /proc/cpuinfo</p>
 <p>结果如下：</p>
-<p><img src="http://7u2eqw.com1.z0.glb.clouddn.com/%E7%88%AC%E8%99%AB-%E6%9F%A5%E7%9C%8Bcpu%E4%BF%A1%E6%81%AF.png" alt="爬虫-查看cpu信息.png"></p>
+<p><small>原图暂缺（爬虫-查看cpu信息.png）</small></p>
 <p>其中，model name表示cpu类型信息，cpu cores表示cpu核数。这里的核数是1，因为是在虚拟机下运行，分配到的cpu核数比较少，因此只能开2条进程。最终的结果是，用了一个周末就抓取了110万的用户数据。</p>
 <p>###多进程编程中Redis和MySQL连接问题
 在多进程条件下，程序运行了一段时间后，发现数据不能插入到数据库，会报mysql too many connections的错误，redis也是如此。</p>
@@ -140,26 +141,13 @@ exit;
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

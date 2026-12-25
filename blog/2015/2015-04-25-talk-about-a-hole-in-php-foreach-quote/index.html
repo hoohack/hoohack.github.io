@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="说说PHP中foreach引用的一个坑" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2015/2015-04-25-talk-about-a-hole-in-php-foreach-quote/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2015/2015-04-25-talk-about-a-hole-in-php-foreach-quote/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2015/2015-04-25-talk-about-a-hole-in-php-foreach-quote/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>说说PHP中foreach引用的一个坑 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -54,7 +55,7 @@ $val = 'new value';
 echo $key;  //输出3</p>
 <p>$val = 'egg';
 print_r($arr);  //输出Array ( [0] =&gt; new value [1] =&gt; new value [2] =&gt; new value [3] =&gt; egg )</p>
-<p>说明：在foreach中使用&amp;引用后，当foreach结束后，$key和$val变量也都不会被自动释放掉，但是此时$val和$arr<a href="%E6%AD%A4%E5%A4%84%E6%98%AF$arr%5B3%5D">count($arr) - 1</a>指向相同的内存地址。因此，此时修改$val的值也会改变了$arr[3]的值。</p>
+<p>说明：在foreach中使用&amp;引用后，当foreach结束后，$key和$val变量也都不会被自动释放掉，但是此时$val和<code>$arr[count($arr) - 1]</code>（此处是<code>$arr[3]</code>）指向相同的内存地址。因此，此时修改$val的值也会改变了$arr[3]的值。</p>
 <p>这种情况下很容易犯的错误就是像上面例子所示，在循环外面继续使用被foreach引用的变量，这样会使开发者得不到预期的数据。因此，为了避免这种情况的发生，应该在适当的位置释放变量的引用。以上面的代码为例：</p>
 <p>&lt;?php
 $arr = array('apple','banana','cat','dog');
@@ -73,26 +74,13 @@ print_r($arr);  //输出Array ( [0] =&gt; new value [1] =&gt; new value [2] =&gt
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>

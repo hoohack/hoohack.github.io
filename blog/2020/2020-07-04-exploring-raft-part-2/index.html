@@ -1,23 +1,24 @@
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta property="og:title" content="Raft探索历程--Part2" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://hoohack.me/blog/2020/2020-07-04-exploring-raft-part-2/" />
+<meta property="og:url" content="https://hoohack.github.io/blog/2020/2020-07-04-exploring-raft-part-2/" />
   <link rel="stylesheet" href="/styles/main.css">
-  <link rel="me" href="https://mas.to/@djyde">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.27.0/themes/prism.min.css">
+  <link rel="canonical" href="https://hoohack.github.io/blog/2020/2020-07-04-exploring-raft-part-2/">
+  <link rel="alternate" type="application/atom+xml" title="Hoohack&#39;s Blog" href="/rss.xml">
+  <link rel="stylesheet" href="/styles/prism.min.css">
   
   <title>Raft探索历程--Part2 | Hoohack&#39;s Blog</title>
   
-  <script async src="https://ana.hoohack.me/ana.js" data-website-id="380499a9-5e2b-4320-bb7d-fc6bb57fdf79"></script>
 </head>
 <body>
   
 <div>
-  <div class="container mx-auto prose py-12 sm:py-24 px-12 sm:px-0">
+  <div class="container mx-auto prose py-12 sm:py-24 px-5 sm:px-0">
     <div class="mb-12">
       <a class="no-underline font-bold" href="/">Hoohack&#39;s Blog</a>
     </div>
@@ -29,11 +30,11 @@
       <blockquote>
 <p>声明：本系列文章面向的读者需要看过Raft论文或者对Raft有一定的了解，如果没有看过论文或者不了解Raft，建议先去学习后再来看，否则会比较难懂。</p>
 </blockquote>
-<p>紧接着<a href="https://www.hoohack.me/blog/2020/2020-06-21-exploring-raft-part-one/">上一篇</a>的内容，继续探索Raft的leader选举、日志复制、安全性等等实现细节。</p>
+<p>紧接着<a href="/blog/2020/2020-06-21-exploring-raft-part-one/">上一篇</a>的内容，继续探索Raft的leader选举、日志复制、安全性等等实现细节。</p>
 <h2 id="raft%E5%9F%BA%E7%A1%80" tabindex="-1">Raft基础</h2>
 <p>一个Raft集群通常包含多个机器，比较普遍的Raft集群组成是2F+1，F代表的是可以发生失败的机器数量。比如集群有5台机器，那么Raft只能容忍两台服务失败，如果三台服务不能工作了，那么整个集群也就失败了。大多数Raft集群的机器数量都是5个。</p>
 <p>每台机器都有三个状态：leader、follower、candidate，如下图所示，就是三种状态之间的转换图。</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/07/raft-state-exchange.jpg" alt="Raft三种状态转换图"></p>
+<p><img src="/assets/images/2020/07/raft-state-exchange.jpg" alt="Raft三种状态转换图"></p>
 <ul>
 <li>leader接收所有的请求，如果client请求到了follower，那么follower会将请求转发到leader</li>
 <li>follower只是接收来自leader和candidate的请求，不会主动发起请求。如果follower没有收到任何通信或信号，转变为candidate，然后重新进行一轮新的选举</li>
@@ -41,7 +42,7 @@
 </ul>
 <p>Raft把时间按照term划分，每个term以一次选举开始，如果某一个candidate成为新的leader后，就进入正常运行阶段，如果没有选举出新的leader，那么就再次进行一次新的选举，这时候又是一个新的term。</p>
 <p>简单地说，在Raft中，是以term做时间单位。如下图所示：</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/07/raft-time-unit.jpg" alt="Raft时间单位"></p>
+<p><img src="/assets/images/2020/07/raft-time-unit.jpg" alt="Raft时间单位"></p>
 <p>每一个服务器都会保存当前的term序号，当前的term序号会在服务器通信之间传递。如果服务器收到的请求包含了旧的term，服务器会拒绝该请求。</p>
 <h2 id="leader%E9%80%89%E4%B8%BE" tabindex="-1">leader选举</h2>
 <p>再来看看Raft是如何进行leader选举的，Raft使用心跳机制来触发leader选举。</p>
@@ -61,14 +62,14 @@
 <p>Raft是保证分布式系统数据一致性的协议，主要的工作就是接收客户端的数据，并同步数据，保证所有节点的数据一致。</p>
 <h3 id="%E6%97%A5%E5%BF%97%E5%A4%8D%E5%88%B6%E6%B5%81%E7%A8%8B" tabindex="-1">日志复制流程</h3>
 <p>论文里面多次提到的log是RAFT系统中要同步的数据，称为日志条目，日志的格式如下图所示，每个日志包含要执行的指令、term和日志的下标，保存term的目的是为了及时发现日志之间的不一致性。</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/07/raft-log-structure.jpg" alt="Raft日志格式"></p>
+<p><img src="/assets/images/2020/07/raft-log-structure.jpg" alt="Raft日志格式"></p>
 <p>leader选举出来后，leader就开始正常工作，接受来自客户端的请求，客户端的请求包含了需要执行的指令，leader收到客户端的指令后，把指令作为日志条目(log entry)保存起来，同时发送Append请求到所有的follower，通知它们同步该日志条目，同步完成后，请求返回成功。如果大多数服务器都完成了日志的同步，leader认为这个指令是可以commit的，commit时会检查所有的日志，会将上一个term产生的可提交的日志一并提交（下面会提到），然后leader就会将可提交的日志里面的指令执行到状态机，并把返回结果给客户端。</p>
 <p>如果follower同步过程比较缓慢（比如超时、网络缓慢、响应丢失），leader会一直重试Append请求，直到所有的follower成功保存了所有的日志条目。</p>
 <blockquote>
 <p>这里要注意的是，即使leader已经给客户端响应了，leader还是会重试，这个是合理的，因为只要leader给客户端响应了，说明该日志条目是可提交的，剩下的工作就是保证日志同步到所有的follower。对于follower而言，一个日志条目被复制了，还是需要被执行，只有在follower意识到该条目是可提交的，才会将它真正执行到follower的状态机。</p>
 </blockquote>
 <p>上面描述的日志复制流程如下图所示：</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/07/raft-leader-log-replicate.jpg" alt="Raft日志复制流程"></p>
+<p><img src="/assets/images/2020/07/raft-leader-log-replicate.jpg" alt="Raft日志复制流程"></p>
 <ul>
 <li>1、client发起指令</li>
 <li>2、leader收到指令，发起Append请求到所有follower</li>
@@ -100,7 +101,7 @@
 <pre class="language-go"><code class="language-go">	log1 <span class="token operator">:=</span> s1<span class="token punctuation">.</span>log<br>	log2 <span class="token operator">:=</span> s2<span class="token punctuation">.</span>log<br><br>	<span class="token keyword">if</span> log1<span class="token punctuation">[</span>lastIndex<span class="token punctuation">]</span><span class="token punctuation">.</span>term <span class="token operator">!=</span> log2<span class="token punctuation">.</span><span class="token punctuation">[</span>lastIndex<span class="token punctuation">]</span><span class="token punctuation">.</span>term <span class="token operator">&amp;&amp;</span> log1<span class="token punctuation">.</span>term <span class="token operator">></span> log2<span class="token punctuation">.</span>term <span class="token operator">||</span><br>		log1<span class="token punctuation">[</span>lastIndex<span class="token punctuation">]</span><span class="token punctuation">.</span>term <span class="token operator">==</span> log2<span class="token punctuation">.</span><span class="token punctuation">[</span>lastIndex<span class="token punctuation">]</span><span class="token punctuation">.</span>term <span class="token operator">&amp;&amp;</span> log1<span class="token punctuation">.</span>length <span class="token operator">></span> log2<span class="token punctuation">.</span>length <br>	then<br>		s1 win<br>	<span class="token keyword">else</span><br>		s2 win</code></pre>
 <h3 id="%E6%8F%90%E4%BA%A4%E4%B9%8B%E5%89%8Dterm%E7%9A%84%E6%97%A5%E5%BF%97%E6%9D%A1%E7%9B%AE" tabindex="-1">提交之前term的日志条目</h3>
 <p>前面提到，如果一个日志被复制到大多数机器，那么leader就认为该日志是可提交的，但是，如果leader提交该日志前崩溃了，就会出现意想不到的现象，举个例子：</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/07/raft-leader-crash-before-commit.jpg" alt="leader在提交前挂了"></p>
+<p><img src="/assets/images/2020/07/raft-leader-crash-before-commit.jpg" alt="leader在提交前挂了"></p>
 <p>如图所示的场景：
 a、S1被选中leader，在index=2处复制日志进行到一半（只在S2进行了）
 b、S1挂了，通过S3、S4和自己的投票，S5被选中leader，term=3，在index=2的地方接收了一个与S1不同的日志
@@ -141,7 +142,7 @@ e、如果S1在挂了之前复制了当前term收到的日志数据（index=3，
 <p>2、如果两个日志条目有相同的下标和term，那么在它们之前的日志都是一样的</p>
 <p>如果leader不提交了上一个term的日志，会出现数据不一致，无法维持日志匹配特性第二部分。</p>
 <p>举个例子，如图所示：</p>
-<p><img src="https://www.hoohack.me/assets/images/2020/07/raft-log-match.jpg" alt="Raft日志复制解释"></p>
+<p><img src="/assets/images/2020/07/raft-log-match.jpg" alt="Raft日志复制解释"></p>
 <p>假设有5台机器，如果在term2时，S1是leader，大多数机器都复制了下标2的日志，此时S4、S5并没有数据，提交之前S1挂了，然后term3时S3被选为leader，大多数机器都复制了下标3的日志，此时leader（S3）提交了下标3的日志，但是不提交下标2的数据。那么S4只能收到index=3，term=3的数据，那么就会出现S1、S4的index=3，term=3之前的日志数据不一致了。</p>
 <p>如果term3时把下标2到下标3之间的数据都提交了，leader在复制时发现日志不一致，就会强制使用leader的数据，就不会出现这个问题。就符合日志匹配特性了。</p>
 <h2 id="%E6%80%BB%E7%BB%93" tabindex="-1">总结</h2>
@@ -156,26 +157,13 @@ e、如果S1在挂了之前复制了当前term收到的日志数据（index=3，
 
     </div>
     <hr />
-      <div class="text-sm text-center">
-        <div id="tcomment"></div>
-<script src="https://cdn.staticfile.org/twikoo/1.6.16/twikoo.all.min.js"></script>
-<script>
-twikoo.init({
-  envId: 'https://discus.hoohack.me', // 腾讯云环境填 envId；Vercel 环境填地址（https://xxx.vercel.app）
-  el: '#tcomment', // 容器元素
-  // region: 'ap-guangzhou', // 环境地域，默认为 ap-shanghai，腾讯云环境填 ap-shanghai 或 ap-guangzhou；Vercel 环境不填
-  // path: location.pathname, // 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
-  // lang: 'zh-CN', // 用于手动设定评论区语言，支持的语言列表 https://github.com/imaegoo/twikoo/blob/main/src/client/utils/i18n/index.js
-})
-</script>
-      </div>
-      <hr />
     <div class="text-center">
-<img class="w-64 inline-block" src="https://www.hoohack.me/assets/images/reward.jpeg" alt="" />
+<img class="w-64 inline-block" src="/assets/images/reward.jpeg" alt="Hoohack 的赞赏码" loading="lazy" />
 <div class="text-sm">
 通过赞赏码赞助此文
 </div>
 </div>
+
     <footer class="text-sm py-12 text-gray-500 text-center">
   Hoohack's Blog since 2014
 </footer>
